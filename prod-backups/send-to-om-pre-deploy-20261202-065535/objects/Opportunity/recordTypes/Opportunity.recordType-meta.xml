@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity</fullName>
+    <active>true</active>
+    <businessProcess>Opportunity</businessProcess>
+    <label>Opportunity</label>
+    <picklistValues>
+        <picklist>Are_hardware_products_on_this_order__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Are_services_products_on_this_order__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Does_this_order_require_ITAR_Compliance__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ForecastCategoryName</picklist>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Most Likely</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Forms__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Is_software_on_this_order__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Bing ad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Blitz Day</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Development</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employee Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Google Ad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ground Game</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inbound to Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inbound to Sales</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Natural Google Search</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paid Ad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - 3D Systems%2FOqton%2FGeomagic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - Artec</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - DS Online</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - Dassault Systemes %28CPE%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - DriveWorks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - DyeMansion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - Excellerant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - Formlabs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - GOM%2FZeiss</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - HP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - MasterCAM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - One Click Metal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - Oryx</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - PostProcess</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - SOLIDWORKS %28ISR%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - SOLIDWORKS %28LSC%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - Stratasys</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Piracy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Referral %E2%80%93 MatterHackers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Referral %E2%80%93 SHI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Services Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TM Marketing Digital</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TM Marketing Events</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zoominfo</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Type__c</picklist>
+        <values>
+            <fullName>ACH%2FEFT%2FWire</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Card</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase Order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signed Quote</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Training_on_PO__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Existing Client</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Client</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

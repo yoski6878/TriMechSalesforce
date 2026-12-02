@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>pi__Sales_Reach</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <classAccesses>
+        <apexClass>pi__SalesEdgeLicensedUserService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>This Permission Set grants users access to Salesforce Engage App</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Salesforce Engage App</label>
+</PermissionSet>
