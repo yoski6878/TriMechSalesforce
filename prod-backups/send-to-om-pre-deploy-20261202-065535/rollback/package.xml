@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Restores the Production versions saved in this backup. Deploy with destructiveChangesPost.xml. -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>BridgeITOpportunityEventHandler</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Opportunity.Payment_Type__c</members>
+        <members>Opportunity.Provide_current_SN_we_are_adjusting__c</members>
+        <members>Opportunity.SolidProfessor_Contact__c</members>
+        <members>Opportunity.SolidProfessor_Contact_NetSuite_ID_IO__c</members>
+        <members>Opportunity.ACR__c</members>
+        <members>Opportunity.Tenant__c</members>
+        <members>Opportunity.Is_software_on_this_order__c</members>
+        <members>Opportunity.Training_on_PO__c</members>
+        <members>Opportunity.Are_services_products_on_this_order__c</members>
+        <members>Opportunity.Are_hardware_products_on_this_order__c</members>
+        <members>Opportunity.Forms__c</members>
+        <members>Opportunity.Does_this_order_require_ITAR_Compliance__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Opportunity-Lead Layout</members>
+        <members>Opportunity-Opportunity Layout</members>
+        <members>Opportunity-Opportunity Read-Only for Reps</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Opportunity.Lead</members>
+        <members>Opportunity.Opportunity</members>
+        <members>Opportunity.Opportunity_Read_Only</members>
+        <name>RecordType</name>
+    </types>
+    <version>62.0</version>
+</Package>

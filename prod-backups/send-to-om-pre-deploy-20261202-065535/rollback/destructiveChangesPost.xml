@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Components the Send to OM release ADDS to Production. Deleting them removes the new fields and any data entered in them. -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>OpportunityLineItem_CPE_Trigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>OpportunityLineItemCPEService</members>
+        <members>OpportunityLineItemCPEServiceTest</members>
+        <members>TrainingCourseDateParserAction</members>
+        <members>TrainingCourseDateParserActionTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Opportunity_Before_Save_Training_To_Order_Mgmt</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>Opportunity.Approximate_Revenue__c</members>
+        <members>Opportunity.CPE_Order__c</members>
+        <members>Opportunity.Custom_Service__c</members>
+        <members>Opportunity.License_Key_Contact_Ids__c</members>
+        <members>Opportunity.License_Key_Contact_Names__c</members>
+        <members>Opportunity.License_Key_Contact_Netsuite_Ids__c</members>
+        <members>Opportunity.Media_Order_Learning_Voucher_Contact__c</members>
+        <members>Opportunity.OEM_Agreement_Type__c</members>
+        <members>Opportunity.Planned_Project_Hours__c</members>
+        <members>Opportunity.Previous_VAR__c</members>
+        <members>Opportunity.Project_Internal_Cost__c</members>
+        <members>Opportunity.Service_Notes__c</members>
+        <members>Opportunity.Services_Outsourced__c</members>
+        <name>CustomField</name>
+    </types>
+    <version>62.0</version>
+</Package>
