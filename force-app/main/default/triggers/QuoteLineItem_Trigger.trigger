@@ -16,6 +16,11 @@ trigger QuoteLineItem_Trigger on QuoteLineItem (after delete, after insert, afte
             QuoteLineItem_Trigger.hasRunAfterInsert = true;
             //QuoteLineItem_Trigger.afterInsert(trigger.new);
         }
+        // Project 790: adding a line to an Approved proposal sends it back to Draft.
+        // Outside the run-once guard so every 200-record chunk is checked.
+        if(trigger.isAfter){
+            ProposalRevertToDraftOnLineAdd.afterInsert(trigger.new);
+        }
     }
     
     
