@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Convert_End_User_Hardware_Id_String_to_Collection</name>
-        <label>Convert End User Hardware Id String to Collection</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <actionName>ConvertCSVToStringCollection</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -23,15 +19,15 @@
                 <stringValue>,</stringValue>
             </value>
         </inputParameters>
+        <label>Convert End User Hardware Id String to Collection</label>
+        <locationX>182</locationX>
+        <locationY>1982</locationY>
+        <name>Convert_End_User_Hardware_Id_String_to_Collection</name>
         <nameSegment>ConvertCSVToStringCollection</nameSegment>
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
-        <name>Convert_End_User_IDs_to_separated_string</name>
-        <label>Convert End User IDs to &apos;;&apos; separated string</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <actionName>ConvertStringCollectionToCSV</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -50,6 +46,10 @@
                 <elementReference>endUsersHWDefaultsText</elementReference>
             </value>
         </inputParameters>
+        <label>Convert End User IDs to ';' separated string</label>
+        <locationX>182</locationX>
+        <locationY>2198</locationY>
+        <name>Convert_End_User_IDs_to_separated_string</name>
         <nameSegment>ConvertStringCollectionToCSV</nameSegment>
         <offset>0</offset>
         <outputParameters>
@@ -58,10 +58,6 @@
         </outputParameters>
     </actionCalls>
     <actionCalls>
-        <name>Convert_End_User_Software_Id_String_to_Collection</name>
-        <label>Convert End User Software Id String to Collection</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <actionName>ConvertCSVToStringCollection</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -80,15 +76,42 @@
                 <stringValue>,</stringValue>
             </value>
         </inputParameters>
+        <label>Convert End User Software Id String to Collection</label>
+        <locationX>182</locationX>
+        <locationY>1358</locationY>
+        <name>Convert_End_User_Software_Id_String_to_Collection</name>
         <nameSegment>ConvertCSVToStringCollection</nameSegment>
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
-        <name>Convert_Pasport_Owner_Id_String_to_Collection</name>
-        <label>Convert Pasport Owner Id String to Collection</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
+        <actionName>ConvertCSVToStringCollection</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Get_Selected_End_User_Hardware_Contacts</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>csvString</name>
+            <value>
+                <elementReference>End_User_HW.selectedChoiceValues</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>delimiter</name>
+            <value>
+                <stringValue>;</stringValue>
+            </value>
+        </inputParameters>
+        <label>Convert Hardware EndUser to String Collection</label>
+        <locationX>182</locationX>
+        <locationY>6878</locationY>
+        <name>Convert_Hardware_EndUser_to_String_Collection</name>
+        <nameSegment>ConvertCSVToStringCollection</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
         <actionName>ConvertCSVToStringCollection</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -107,19 +130,19 @@
                 <stringValue>,</stringValue>
             </value>
         </inputParameters>
+        <label>Convert Pasport Owner Id String to Collection</label>
+        <locationX>182</locationX>
+        <locationY>3230</locationY>
+        <name>Convert_Pasport_Owner_Id_String_to_Collection</name>
         <nameSegment>ConvertCSVToStringCollection</nameSegment>
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
-        <name>Convert_Passport_Owner_String_Collection_to_separated_values</name>
-        <label>Convert Passport Owner String Collection to &apos;;&apos; separated values</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <actionName>ConvertStringCollectionToCSV</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>assign_vars</targetReference>
+            <targetReference>Get_contacts</targetReference>
         </connector>
         <flowTransactionModel>Automatic</flowTransactionModel>
         <inputParameters>
@@ -134,6 +157,10 @@
                 <elementReference>passportOwnerDefaultsText</elementReference>
             </value>
         </inputParameters>
+        <label>Convert Passport Owner String Collection to ';' separated values</label>
+        <locationX>182</locationX>
+        <locationY>3446</locationY>
+        <name>Convert_Passport_Owner_String_Collection_to_separated_values</name>
         <nameSegment>ConvertStringCollectionToCSV</nameSegment>
         <offset>0</offset>
         <outputParameters>
@@ -142,10 +169,33 @@
         </outputParameters>
     </actionCalls>
     <actionCalls>
-        <name>Convert_Software_End_User_Collecion_to_separated_string</name>
-        <label>Convert Software End User Collecion to &apos;;&apos; separated string</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
+        <actionName>ConvertCSVToStringCollection</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Get_Selected_Passport_Owner_Contacts</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>csvString</name>
+            <value>
+                <elementReference>Passport_Owner_s.selectedChoiceValues</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>delimiter</name>
+            <value>
+                <stringValue>;</stringValue>
+            </value>
+        </inputParameters>
+        <label>Convert Passport Owner to String Collection</label>
+        <locationX>182</locationX>
+        <locationY>8894</locationY>
+        <name>Convert_Passport_Owner_to_String_Collection</name>
+        <nameSegment>ConvertCSVToStringCollection</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
         <actionName>ConvertStringCollectionToCSV</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -164,6 +214,10 @@
                 <elementReference>endUserDefaultsText</elementReference>
             </value>
         </inputParameters>
+        <label>Convert Software End User Collecion to ';' separated string</label>
+        <locationX>182</locationX>
+        <locationY>1574</locationY>
+        <name>Convert_Software_End_User_Collecion_to_separated_string</name>
         <nameSegment>ConvertStringCollectionToCSV</nameSegment>
         <offset>0</offset>
         <outputParameters>
@@ -172,10 +226,60 @@
         </outputParameters>
     </actionCalls>
     <actionCalls>
-        <name>Convert_Student_Id_String_to_Collection</name>
-        <label>Convert Student Id String to Collection</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
+        <actionName>ConvertCSVToStringCollection</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Get_Selected_End_User_Software_Contacts</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>csvString</name>
+            <value>
+                <elementReference>End_User_s.selectedChoiceValues</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>delimiter</name>
+            <value>
+                <stringValue>;</stringValue>
+            </value>
+        </inputParameters>
+        <label>Convert Software EndUser to String Collection</label>
+        <locationX>182</locationX>
+        <locationY>5870</locationY>
+        <name>Convert_Software_EndUser_to_String_Collection</name>
+        <nameSegment>ConvertCSVToStringCollection</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <actionName>ConvertCSVToStringCollection</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Get_Selected_Student_Contacts</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>csvString</name>
+            <value>
+                <elementReference>Student_s.selectedChoiceValues</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>delimiter</name>
+            <value>
+                <stringValue>;</stringValue>
+            </value>
+        </inputParameters>
+        <label>Convert Student Contacts to String Collection</label>
+        <locationX>182</locationX>
+        <locationY>7886</locationY>
+        <name>Convert_Student_Contacts_to_String_Collection</name>
+        <nameSegment>ConvertCSVToStringCollection</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
         <actionName>ConvertCSVToStringCollection</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -194,15 +298,15 @@
                 <stringValue>,</stringValue>
             </value>
         </inputParameters>
+        <label>Convert Student Id String to Collection</label>
+        <locationX>182</locationX>
+        <locationY>2606</locationY>
+        <name>Convert_Student_Id_String_to_Collection</name>
         <nameSegment>ConvertCSVToStringCollection</nameSegment>
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
-        <name>Convert_to_Student_Id_Collection_to_saparated_string</name>
-        <label>Convert to Student Id Collection to &apos;;&apos; saparated string</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <actionName>ConvertStringCollectionToCSV</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -221,6 +325,10 @@
                 <elementReference>studentDefaultsText</elementReference>
             </value>
         </inputParameters>
+        <label>Convert to Student Id Collection to ';' saparated string</label>
+        <locationX>182</locationX>
+        <locationY>2822</locationY>
+        <name>Convert_to_Student_Id_Collection_to_saparated_string</name>
         <nameSegment>ConvertStringCollectionToCSV</nameSegment>
         <offset>0</offset>
         <outputParameters>
@@ -228,12 +336,8 @@
             <name>csvString</name>
         </outputParameters>
     </actionCalls>
-    <apiVersion>66.0</apiVersion>
+    <apiVersion>58.0</apiVersion>
     <assignments>
-        <name>Add_Contact_Field_Values_to_Lists</name>
-        <label>Add Contact Field Values to Lists</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>selEndUserHWContactIds</assignToReference>
             <operator>Add</operator>
@@ -251,12 +355,12 @@
         <connector>
             <targetReference>Does_Contact_Have_Netsuite_Id</targetReference>
         </connector>
+        <label>Add Contact Field Values to Lists</label>
+        <locationX>402</locationX>
+        <locationY>7202</locationY>
+        <name>Add_Contact_Field_Values_to_Lists</name>
     </assignments>
     <assignments>
-        <name>Add_Contact_Field_Values_to_Lists2</name>
-        <label>Add Contact Field Values to Lists</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>selStudentContactIds</assignToReference>
             <operator>Add</operator>
@@ -274,12 +378,12 @@
         <connector>
             <targetReference>Does_Contact_Have_Netsuite_Id2</targetReference>
         </connector>
+        <label>Add Contact Field Values to Lists</label>
+        <locationX>402</locationX>
+        <locationY>8210</locationY>
+        <name>Add_Contact_Field_Values_to_Lists2</name>
     </assignments>
     <assignments>
-        <name>Add_Contact_Field_Values_to_Lists_Both</name>
-        <label>Add Contact Field Values to Lists</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>selectedContactIds</assignToReference>
             <operator>Add</operator>
@@ -297,12 +401,12 @@
         <connector>
             <targetReference>Does_Contact_Have_Netsuite_Id_Both</targetReference>
         </connector>
+        <label>Add Contact Field Values to Lists</label>
+        <locationX>402</locationX>
+        <locationY>6194</locationY>
+        <name>Add_Contact_Field_Values_to_Lists_Both</name>
     </assignments>
     <assignments>
-        <name>Add_Netsuite_Id_to_List</name>
-        <label>Add Netsuite Id to List</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>selEndUserHWContactNetsuiteIds</assignToReference>
             <operator>Add</operator>
@@ -313,12 +417,12 @@
         <connector>
             <targetReference>Loop_Through_Selected_End_User_HW_Contacts</targetReference>
         </connector>
+        <label>Add Netsuite Id to List</label>
+        <locationX>270</locationX>
+        <locationY>7418</locationY>
+        <name>Add_Netsuite_Id_to_List</name>
     </assignments>
     <assignments>
-        <name>Add_Netsuite_Id_to_List3</name>
-        <label>Add Netsuite Id to List</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>selStudentContactNetsuiteIds</assignToReference>
             <operator>Add</operator>
@@ -329,12 +433,12 @@
         <connector>
             <targetReference>Loop_Through_Selected_Student_Contacts</targetReference>
         </connector>
+        <label>Add Netsuite Id to List</label>
+        <locationX>270</locationX>
+        <locationY>8426</locationY>
+        <name>Add_Netsuite_Id_to_List3</name>
     </assignments>
     <assignments>
-        <name>Add_Netsuite_Id_to_List_Both</name>
-        <label>Add Netsuite Id to List</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>selectedContactNetsuiteIds</assignToReference>
             <operator>Add</operator>
@@ -345,12 +449,12 @@
         <connector>
             <targetReference>Loop_Through_Selected_End_User_SW_Contacts</targetReference>
         </connector>
+        <label>Add Netsuite Id to List</label>
+        <locationX>270</locationX>
+        <locationY>6410</locationY>
+        <name>Add_Netsuite_Id_to_List_Both</name>
     </assignments>
     <assignments>
-        <name>Add_Primary_Contact_Id_to_Default_Value_Collections</name>
-        <label>Add Primary Contact Id to Default Value Collections</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>endUserDefaultsText</assignToReference>
             <operator>Add</operator>
@@ -376,18 +480,18 @@
             <assignToReference>passportOwnerDefaultsText</assignToReference>
             <operator>Add</operator>
             <value>
-                <stringValue></stringValue>
+                <stringValue />
             </value>
         </assignmentItems>
         <connector>
             <targetReference>Pre_Existing_End_User_Software_Ids</targetReference>
         </connector>
+        <label>Add Primary Contact Id to Default Value Collections</label>
+        <locationX>182</locationX>
+        <locationY>950</locationY>
+        <name>Add_Primary_Contact_Id_to_Default_Value_Collections</name>
     </assignments>
     <assignments>
-        <name>assign_error_flag2</name>
-        <label>assign error flag</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>bErrMissingPaymentContact</assignToReference>
             <operator>Assign</operator>
@@ -398,70 +502,12 @@
         <connector>
             <targetReference>Get_Opportunity_Products</targetReference>
         </connector>
+        <label>assign error flag</label>
+        <locationX>182</locationX>
+        <locationY>4370</locationY>
+        <name>assign_error_flag2</name>
     </assignments>
     <assignments>
-        <name>assign_vars</name>
-        <label>assign vars</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>varContactForPaymentAP</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Get_Opportunity.Contact_for_Payment_AP__c</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varEndUsers</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Convert_End_User_Software_Id_String_to_Collection.stringCollection</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>VarSolidProfContact</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Get_Opportunity.SolidProfessor_Contact__c</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varSchedulingContact</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Get_Opportunity.Scheduling_Contact__c</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varPassportOwners</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Convert_Pasport_Owner_Id_String_to_Collection.stringCollection</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varStudents</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Convert_Student_Id_String_to_Collection.stringCollection</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varHWusers</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Convert_End_User_Hardware_Id_String_to_Collection.stringCollection</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>OM_Edit_Screen</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Clean_Up_End_Usr_HW_Contact_Ids</name>
-        <label>Clean Up End Usr HW Contact Ids</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>endUsersHWIdsCleaned</assignToReference>
             <operator>Assign</operator>
@@ -472,12 +518,12 @@
         <connector>
             <targetReference>Convert_End_User_Hardware_Id_String_to_Collection</targetReference>
         </connector>
+        <label>Clean Up End Usr HW Contact Ids</label>
+        <locationX>182</locationX>
+        <locationY>1874</locationY>
+        <name>Clean_Up_End_Usr_HW_Contact_Ids</name>
     </assignments>
     <assignments>
-        <name>Clean_Up_End_Usr_SW_Contact_Ids</name>
-        <label>Clean Up End Usr SW Contact Ids</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>endUserIdsCleaned</assignToReference>
             <operator>Assign</operator>
@@ -488,12 +534,12 @@
         <connector>
             <targetReference>Convert_End_User_Software_Id_String_to_Collection</targetReference>
         </connector>
+        <label>Clean Up End Usr SW Contact Ids</label>
+        <locationX>182</locationX>
+        <locationY>1250</locationY>
+        <name>Clean_Up_End_Usr_SW_Contact_Ids</name>
     </assignments>
     <assignments>
-        <name>Clean_Up_Passport_Owner_Contact_Ids</name>
-        <label>Clean Up Passport Owner Contact Ids</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>passportOwnerIdsCleaned</assignToReference>
             <operator>Assign</operator>
@@ -504,12 +550,12 @@
         <connector>
             <targetReference>Convert_Pasport_Owner_Id_String_to_Collection</targetReference>
         </connector>
+        <label>Clean Up Passport Owner Contact Ids</label>
+        <locationX>182</locationX>
+        <locationY>3122</locationY>
+        <name>Clean_Up_Passport_Owner_Contact_Ids</name>
     </assignments>
     <assignments>
-        <name>Clean_Up_Student_Contact_Ids</name>
-        <label>Clean Up Student Contact Ids</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>studentIdsCleaned</assignToReference>
             <operator>Assign</operator>
@@ -520,12 +566,12 @@
         <connector>
             <targetReference>Convert_Student_Id_String_to_Collection</targetReference>
         </connector>
+        <label>Clean Up Student Contact Ids</label>
+        <locationX>182</locationX>
+        <locationY>2498</locationY>
+        <name>Clean_Up_Student_Contact_Ids</name>
     </assignments>
     <assignments>
-        <name>Copy_1_of_Add_Contact_Field_Values_to_Lists</name>
-        <label>Add Contact Field Values to Lists</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>selPassportOwnerContactIds</assignToReference>
             <operator>Add</operator>
@@ -543,12 +589,12 @@
         <connector>
             <targetReference>Copy_1_of_Does_Contact_Have_Netsuite_Id</targetReference>
         </connector>
+        <label>Add Contact Field Values to Lists</label>
+        <locationX>402</locationX>
+        <locationY>9218</locationY>
+        <name>Copy_1_of_Add_Contact_Field_Values_to_Lists</name>
     </assignments>
     <assignments>
-        <name>Copy_1_of_Add_Netsuite_Id_to_List</name>
-        <label>Add Netsuite Id to List</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>selPassportOwnerContactNetsuiteIds</assignToReference>
             <operator>Add</operator>
@@ -559,12 +605,12 @@
         <connector>
             <targetReference>Loop_Through_Selected_Passport_Owner_Contacts</targetReference>
         </connector>
+        <label>Add Netsuite Id to List</label>
+        <locationX>270</locationX>
+        <locationY>9434</locationY>
+        <name>Copy_1_of_Add_Netsuite_Id_to_List</name>
     </assignments>
     <assignments>
-        <name>Set_ACR_Value</name>
-        <label>Set ACR Value</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>ACRValue</assignToReference>
             <operator>Assign</operator>
@@ -575,12 +621,12 @@
         <connector>
             <targetReference>Set_upload_count_variables</targetReference>
         </connector>
+        <label>Set ACR Value</label>
+        <locationX>578</locationX>
+        <locationY>3962</locationY>
+        <name>Set_ACR_Value</name>
     </assignments>
     <assignments>
-        <name>Set_ACR_Value_False</name>
-        <label>Set ACR Value - False</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>ACRValue</assignToReference>
             <operator>Assign</operator>
@@ -591,12 +637,12 @@
         <connector>
             <targetReference>Set_upload_count_variables</targetReference>
         </connector>
+        <label>Set ACR Value - False</label>
+        <locationX>314</locationX>
+        <locationY>3962</locationY>
+        <name>Set_ACR_Value_False</name>
     </assignments>
     <assignments>
-        <name>Set_ACR_Value_True</name>
-        <label>Set ACR Value - True</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>ACRValue</assignToReference>
             <operator>Assign</operator>
@@ -607,12 +653,12 @@
         <connector>
             <targetReference>Set_upload_count_variables</targetReference>
         </connector>
+        <label>Set ACR Value - True</label>
+        <locationX>50</locationX>
+        <locationY>3962</locationY>
+        <name>Set_ACR_Value_True</name>
     </assignments>
     <assignments>
-        <name>Set_End_User_HW_Collection_Variable</name>
-        <label>Set End User HW Collection Variable</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>endUsersHWDefaultsText</assignToReference>
             <operator>Assign</operator>
@@ -623,12 +669,12 @@
         <connector>
             <targetReference>Convert_End_User_IDs_to_separated_string</targetReference>
         </connector>
+        <label>Set End User HW Collection Variable</label>
+        <locationX>182</locationX>
+        <locationY>2090</locationY>
+        <name>Set_End_User_HW_Collection_Variable</name>
     </assignments>
     <assignments>
-        <name>Set_End_User_SW_Collection_Variable</name>
-        <label>Set End User SW Collection Variable</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>endUserDefaultsText</assignToReference>
             <operator>Assign</operator>
@@ -639,12 +685,12 @@
         <connector>
             <targetReference>Convert_Software_End_User_Collecion_to_separated_string</targetReference>
         </connector>
+        <label>Set End User SW Collection Variable</label>
+        <locationX>182</locationX>
+        <locationY>1466</locationY>
+        <name>Set_End_User_SW_Collection_Variable</name>
     </assignments>
     <assignments>
-        <name>Set_error_flag</name>
-        <label>Set error flag</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>bErrHasInactiveProducts</assignToReference>
             <operator>Assign</operator>
@@ -655,12 +701,12 @@
         <connector>
             <targetReference>Needs_Spec_Sheet_SOW</targetReference>
         </connector>
+        <label>Set error flag</label>
+        <locationX>402</locationX>
+        <locationY>4886</locationY>
+        <name>Set_error_flag</name>
     </assignments>
     <assignments>
-        <name>Set_Flag</name>
-        <label>Set Flag</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>bNeedsSpecSheet</assignToReference>
             <operator>Assign</operator>
@@ -671,12 +717,12 @@
         <connector>
             <targetReference>Loop_Products</targetReference>
         </connector>
+        <label>Set Flag</label>
+        <locationX>402</locationX>
+        <locationY>5186</locationY>
+        <name>Set_Flag</name>
     </assignments>
     <assignments>
-        <name>Set_Passport_Owner_Collection_Variable</name>
-        <label>Set Passport Owner Collection Variable</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>passportOwnerDefaultsText</assignToReference>
             <operator>Assign</operator>
@@ -687,12 +733,12 @@
         <connector>
             <targetReference>Convert_Passport_Owner_String_Collection_to_separated_values</targetReference>
         </connector>
+        <label>Set Passport Owner Collection Variable</label>
+        <locationX>182</locationX>
+        <locationY>3338</locationY>
+        <name>Set_Passport_Owner_Collection_Variable</name>
     </assignments>
     <assignments>
-        <name>Set_Student_Collection_Variable</name>
-        <label>Set Student Collection Variable</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>studentDefaultsText</assignToReference>
             <operator>Assign</operator>
@@ -703,12 +749,12 @@
         <connector>
             <targetReference>Convert_to_Student_Id_Collection_to_saparated_string</targetReference>
         </connector>
+        <label>Set Student Collection Variable</label>
+        <locationX>182</locationX>
+        <locationY>2714</locationY>
+        <name>Set_Student_Collection_Variable</name>
     </assignments>
     <assignments>
-        <name>Set_upload_count_variables</name>
-        <label>Set upload count variables</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>paymentTypeUploadCount</assignToReference>
             <operator>AssignCount</operator>
@@ -747,121 +793,124 @@
         <connector>
             <targetReference>Missing_Payment_Contact</targetReference>
         </connector>
+        <label>Set upload count variables</label>
+        <locationX>314</locationX>
+        <locationY>4154</locationY>
+        <name>Set_upload_count_variables</name>
     </assignments>
     <choices>
-        <name>ACH_EFT_Wire</name>
         <choiceText>ACH/EFT/Wire</choiceText>
         <dataType>String</dataType>
+        <name>ACH_EFT_Wire</name>
         <value>
             <stringValue>ACH/EFT/Wire</stringValue>
         </value>
     </choices>
     <choices>
-        <name>ALC</name>
         <choiceText>ALC</choiceText>
         <dataType>String</dataType>
+        <name>ALC</name>
         <value>
             <stringValue>ALC</stringValue>
         </value>
     </choices>
     <choices>
-        <name>CreditCard</name>
         <choiceText>Credit Card</choiceText>
         <dataType>String</dataType>
+        <name>CreditCard</name>
         <value>
             <stringValue>Credit Card</stringValue>
         </value>
     </choices>
     <choices>
-        <name>EmptyChoice</name>
         <choiceText>--None--</choiceText>
         <dataType>String</dataType>
+        <name>EmptyChoice</name>
         <value>
-            <stringValue></stringValue>
+            <stringValue />
         </value>
     </choices>
     <choices>
-        <name>Hardware_Only</name>
         <choiceText>Hardware Only</choiceText>
         <dataType>String</dataType>
+        <name>Hardware_Only</name>
         <value>
             <stringValue>Hardware Only</stringValue>
         </value>
     </choices>
     <choices>
-        <name>No</name>
         <choiceText>No</choiceText>
         <dataType>String</dataType>
+        <name>No</name>
         <value>
             <stringValue>No</stringValue>
         </value>
     </choices>
     <choices>
-        <name>PLC</name>
         <choiceText>PLC</choiceText>
         <dataType>String</dataType>
+        <name>PLC</name>
         <value>
             <stringValue>PLC</stringValue>
         </value>
     </choices>
     <choices>
-        <name>PurchaseOrder</name>
         <choiceText>Purchase Order</choiceText>
         <dataType>String</dataType>
+        <name>PurchaseOrder</name>
         <value>
             <stringValue>Purchase Order</stringValue>
         </value>
     </choices>
     <choices>
-        <name>SignedQuote</name>
         <choiceText>Signed Quote</choiceText>
         <dataType>String</dataType>
+        <name>SignedQuote</name>
         <value>
             <stringValue>Signed Quote</stringValue>
         </value>
     </choices>
     <choices>
-        <name>Software_and_Hardware</name>
         <choiceText>Software and Hardware</choiceText>
         <dataType>String</dataType>
+        <name>Software_and_Hardware</name>
         <value>
             <stringValue>Software and Hardware</stringValue>
         </value>
     </choices>
     <choices>
-        <name>Software_Only</name>
         <choiceText>Software Only</choiceText>
         <dataType>String</dataType>
+        <name>Software_Only</name>
         <value>
             <stringValue>Software Only</stringValue>
         </value>
     </choices>
     <choices>
-        <name>Yes</name>
         <choiceText>Yes</choiceText>
         <dataType>String</dataType>
+        <name>Yes</name>
         <value>
             <stringValue>Yes</stringValue>
         </value>
     </choices>
     <constants>
-        <name>constInsideSalesMgr</name>
         <dataType>String</dataType>
+        <name>constInsideSalesMgr</name>
         <value>
             <stringValue>0054V00000FQ5WmQAL</stringValue>
         </value>
     </constants>
     <decisions>
-        <name>Any_Errors</name>
-        <label>Any Errors?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Have_End_User_Software_Contacts_Been_Selected</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Any Errors?</label>
+        <locationX>314</locationX>
+        <locationY>5462</locationY>
+        <name>Any_Errors</name>
         <rules>
-            <name>Yes5</name>
             <conditionLogic>or</conditionLogic>
             <conditions>
                 <leftValueReference>fNeedsAnyUpload</leftValueReference>
@@ -881,19 +930,19 @@
                 <targetReference>Prompt_For_Errors</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Yes5</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Check_ACR_Value</name>
-        <label>Check ACR Value</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Set_ACR_Value</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>ACR Not Null</defaultConnectorLabel>
+        <label>Check ACR Value</label>
+        <locationX>314</locationX>
+        <locationY>3854</locationY>
+        <name>Check_ACR_Value</name>
         <rules>
-            <name>ACR_True</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>ACR</leftValueReference>
@@ -913,9 +962,9 @@
                 <targetReference>Set_ACR_Value_True</targetReference>
             </connector>
             <label>ACR Null &amp; True</label>
+            <name>ACR_True</name>
         </rules>
         <rules>
-            <name>ACR_False</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>ACR</leftValueReference>
@@ -935,19 +984,19 @@
                 <targetReference>Set_ACR_Value_False</targetReference>
             </connector>
             <label>ACR Null &amp;  False</label>
+            <name>ACR_False</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Copy_1_of_Does_Contact_Have_Netsuite_Id</name>
-        <label>Does Contact Have Netsuite Id?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Loop_Through_Selected_Passport_Owner_Contacts</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No Netsuite Id</defaultConnectorLabel>
+        <label>Does Contact Have Netsuite Id?</label>
+        <locationX>402</locationX>
+        <locationY>9326</locationY>
+        <name>Copy_1_of_Does_Contact_Have_Netsuite_Id</name>
         <rules>
-            <name>Copy_1_of_Has_Netsuite_Id</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Loop_Through_Selected_Passport_Owner_Contacts.celigo_sfnsio__NetSuite_Id__c</leftValueReference>
@@ -960,19 +1009,19 @@
                 <targetReference>Copy_1_of_Add_Netsuite_Id_to_List</targetReference>
             </connector>
             <label>Has Netsuite Id</label>
+            <name>Copy_1_of_Has_Netsuite_Id</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Does_Contact_Have_Netsuite_Id</name>
-        <label>Does Contact Have Netsuite Id?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Loop_Through_Selected_End_User_HW_Contacts</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No Netsuite Id</defaultConnectorLabel>
+        <label>Does Contact Have Netsuite Id?</label>
+        <locationX>402</locationX>
+        <locationY>7310</locationY>
+        <name>Does_Contact_Have_Netsuite_Id</name>
         <rules>
-            <name>Has_Netsuite_Id</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Loop_Through_Selected_End_User_HW_Contacts.celigo_sfnsio__NetSuite_Id__c</leftValueReference>
@@ -985,19 +1034,19 @@
                 <targetReference>Add_Netsuite_Id_to_List</targetReference>
             </connector>
             <label>Has Netsuite Id</label>
+            <name>Has_Netsuite_Id</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Does_Contact_Have_Netsuite_Id2</name>
-        <label>Does Contact Have Netsuite Id?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Loop_Through_Selected_Student_Contacts</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No Netsuite Id</defaultConnectorLabel>
+        <label>Does Contact Have Netsuite Id?</label>
+        <locationX>402</locationX>
+        <locationY>8318</locationY>
+        <name>Does_Contact_Have_Netsuite_Id2</name>
         <rules>
-            <name>Has_Netsuite_Id2</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Loop_Through_Selected_Student_Contacts.celigo_sfnsio__NetSuite_Id__c</leftValueReference>
@@ -1010,19 +1059,19 @@
                 <targetReference>Add_Netsuite_Id_to_List3</targetReference>
             </connector>
             <label>Has Netsuite Id</label>
+            <name>Has_Netsuite_Id2</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Does_Contact_Have_Netsuite_Id_Both</name>
-        <label>Does Contact Have Netsuite Id?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Loop_Through_Selected_End_User_SW_Contacts</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No Netsuite Id</defaultConnectorLabel>
+        <label>Does Contact Have Netsuite Id?</label>
+        <locationX>402</locationX>
+        <locationY>6302</locationY>
+        <name>Does_Contact_Have_Netsuite_Id_Both</name>
         <rules>
-            <name>Has_Netsuite_Id_Both</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Loop_Through_Selected_End_User_SW_Contacts.celigo_sfnsio__NetSuite_Id__c</leftValueReference>
@@ -1035,19 +1084,19 @@
                 <targetReference>Add_Netsuite_Id_to_List_Both</targetReference>
             </connector>
             <label>Has Netsuite Id</label>
+            <name>Has_Netsuite_Id_Both</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Does_Opp_Have_Primary_Contact</name>
-        <label>Does Opp Have Primary Contact?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Pre_Existing_End_User_Software_Ids</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No Primary Contact</defaultConnectorLabel>
+        <label>Does Opp Have Primary Contact?</label>
+        <locationX>314</locationX>
+        <locationY>842</locationY>
+        <name>Does_Opp_Have_Primary_Contact</name>
         <rules>
-            <name>Has_Primary_Contact</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Opportunity.Primary_Contact__c</leftValueReference>
@@ -1060,147 +1109,147 @@
                 <targetReference>Add_Primary_Contact_Id_to_Default_Value_Collections</targetReference>
             </connector>
             <label>Has Primary Contact</label>
+            <name>Has_Primary_Contact</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Have_End_User_Hardware_Contacts_Been_Selected</name>
-        <label>Have End User Hardware Contacts Been Selected?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Have_Student_Contacts_Been_Selected</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Have End User Hardware Contacts Been Selected?</label>
+        <locationX>314</locationX>
+        <locationY>6770</locationY>
+        <name>Have_End_User_Hardware_Contacts_Been_Selected</name>
         <rules>
-            <name>Copy_4_of_Yes</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>varHWusers</leftValueReference>
+                <leftValueReference>End_User_HW.selectedChoiceValues</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>varHWusers</leftValueReference>
-                <operator>IsEmpty</operator>
+                <leftValueReference>End_User_HW.selectedChoiceValues</leftValueReference>
+                <operator>IsBlank</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Selected_End_User_Hardware_Contacts</targetReference>
+                <targetReference>Convert_Hardware_EndUser_to_String_Collection</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Copy_4_of_Yes</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Have_End_User_Software_Contacts_Been_Selected</name>
-        <label>Have End User Software Contacts Been Selected?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Have_End_User_Hardware_Contacts_Been_Selected</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Have End User Software Contacts Been Selected?</label>
+        <locationX>314</locationX>
+        <locationY>5762</locationY>
+        <name>Have_End_User_Software_Contacts_Been_Selected</name>
         <rules>
-            <name>YesX</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>varEndUsers</leftValueReference>
+                <leftValueReference>End_User_s.selectedChoiceValues</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>varEndUsers</leftValueReference>
-                <operator>IsEmpty</operator>
+                <leftValueReference>End_User_s.selectedChoiceValues</leftValueReference>
+                <operator>IsBlank</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Selected_End_User_Software_Contacts</targetReference>
+                <targetReference>Convert_Software_EndUser_to_String_Collection</targetReference>
             </connector>
             <label>Yes</label>
+            <name>YesX</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Have_Passport_Owner_Contacts_Been_Selected</name>
-        <label>Have Passport Owner Contacts Been Selected?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Update_Opp_Fields</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Have Passport Owner Contacts Been Selected?</label>
+        <locationX>314</locationX>
+        <locationY>8786</locationY>
+        <name>Have_Passport_Owner_Contacts_Been_Selected</name>
         <rules>
-            <name>Copy_6_of_Yes</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>varPassportOwners</leftValueReference>
+                <leftValueReference>Passport_Owner_s.selectedChoiceValues</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>varPassportOwners</leftValueReference>
-                <operator>IsEmpty</operator>
+                <leftValueReference>Passport_Owner_s.selectedChoiceValues</leftValueReference>
+                <operator>IsBlank</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Selected_Passport_Owner_Contacts</targetReference>
+                <targetReference>Convert_Passport_Owner_to_String_Collection</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Copy_6_of_Yes</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Have_Student_Contacts_Been_Selected</name>
-        <label>Have Student Contacts Been Selected?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Have_Passport_Owner_Contacts_Been_Selected</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Have Student Contacts Been Selected?</label>
+        <locationX>314</locationX>
+        <locationY>7778</locationY>
+        <name>Have_Student_Contacts_Been_Selected</name>
         <rules>
-            <name>Copy_5_of_Yes</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>varStudents</leftValueReference>
+                <leftValueReference>Student_s.selectedChoiceValues</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>varStudents</leftValueReference>
-                <operator>IsEmpty</operator>
+                <leftValueReference>Student_s.selectedChoiceValues</leftValueReference>
+                <operator>IsBlank</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Selected_Student_Contacts</targetReference>
+                <targetReference>Convert_Student_Contacts_to_String_Collection</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Copy_5_of_Yes</name>
         </rules>
     </decisions>
     <decisions>
-        <name>inactive</name>
-        <label>inactive?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Needs_Spec_Sheet_SOW</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>inactive?</label>
+        <locationX>534</locationX>
+        <locationY>4778</locationY>
+        <name>inactive</name>
         <rules>
-            <name>Yes7</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Loop_Products.Active__c</leftValueReference>
@@ -1213,19 +1262,19 @@
                 <targetReference>Set_error_flag</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Yes7</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Missing_Payment_Contact</name>
-        <label>Missing Payment Contact?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Get_Opportunity_Products</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Missing Payment Contact?</label>
+        <locationX>314</locationX>
+        <locationY>4262</locationY>
+        <name>Missing_Payment_Contact</name>
         <rules>
-            <name>Yes8</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Payment_Type</leftValueReference>
@@ -1235,7 +1284,7 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>varContactForPaymentAP</leftValueReference>
+                <leftValueReference>Contact_For_Payment_AP.selectedChoiceValues</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -1245,19 +1294,19 @@
                 <targetReference>assign_error_flag2</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Yes8</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Needs_Spec_Sheet_SOW</name>
-        <label>Needs Spec Sheet / SOW?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Loop_Products</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Needs Spec Sheet / SOW?</label>
+        <locationX>534</locationX>
+        <locationY>5078</locationY>
+        <name>Needs_Spec_Sheet_SOW</name>
         <rules>
-            <name>Yes6</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Loop_Products.Product2.Spec_Sheet_SOW__c</leftValueReference>
@@ -1270,19 +1319,19 @@
                 <targetReference>Set_Flag</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Yes6</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Opp_already_sent_to_OM</name>
-        <label>Opp already sent to OM?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Does_Opp_Have_Primary_Contact</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Opp already sent to OM?</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <name>Opp_already_sent_to_OM</name>
         <rules>
-            <name>Yes3</name>
             <conditionLogic>or</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Opportunity.IsClosed</leftValueReference>
@@ -1302,19 +1351,19 @@
                 <targetReference>User_a_Sys_Admin</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Yes3</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Pre_Existing_End_User_Hardware_Ids</name>
-        <label>Pre-Existing End User Hardware Ids?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Pre_Existing_Student_Ids</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Pre-Existing End User Hardware Ids?</label>
+        <locationX>314</locationX>
+        <locationY>1766</locationY>
+        <name>Pre_Existing_End_User_Hardware_Ids</name>
         <rules>
-            <name>Copy_1_of_Yes</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Opportunity.End_User_Ids_hardware__c</leftValueReference>
@@ -1327,19 +1376,19 @@
                 <targetReference>Clean_Up_End_Usr_HW_Contact_Ids</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Copy_1_of_Yes</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Pre_Existing_End_User_Software_Ids</name>
-        <label>Pre-Existing End User Software Ids?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Pre_Existing_End_User_Hardware_Ids</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Pre-Existing End User Software Ids?</label>
+        <locationX>314</locationX>
+        <locationY>1142</locationY>
+        <name>Pre_Existing_End_User_Software_Ids</name>
         <rules>
-            <name>Yes_0</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Opportunity.End_User_Ids__c</leftValueReference>
@@ -1352,19 +1401,19 @@
                 <targetReference>Clean_Up_End_Usr_SW_Contact_Ids</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Yes_0</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Pre_Existing_Passport_Owner_Ids</name>
-        <label>Pre-Existing Passport Owner Ids?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>assign_vars</targetReference>
+            <targetReference>Get_contacts</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Pre-Existing Passport Owner Ids?</label>
+        <locationX>314</locationX>
+        <locationY>3014</locationY>
+        <name>Pre_Existing_Passport_Owner_Ids</name>
         <rules>
-            <name>Copy_3_of_Yes</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Opportunity.Passport_Owner_Ids__c</leftValueReference>
@@ -1377,19 +1426,19 @@
                 <targetReference>Clean_Up_Passport_Owner_Contact_Ids</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Copy_3_of_Yes</name>
         </rules>
     </decisions>
     <decisions>
-        <name>Pre_Existing_Student_Ids</name>
-        <label>Pre-Existing Student Ids?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Pre_Existing_Passport_Owner_Ids</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>Pre-Existing Student Ids?</label>
+        <locationX>314</locationX>
+        <locationY>2390</locationY>
+        <name>Pre_Existing_Student_Ids</name>
         <rules>
-            <name>Copy_2_of_Yes</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Opportunity.Student_Ids__c</leftValueReference>
@@ -1402,19 +1451,19 @@
                 <targetReference>Clean_Up_Student_Contact_Ids</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Copy_2_of_Yes</name>
         </rules>
     </decisions>
     <decisions>
-        <name>User_a_Sys_Admin</name>
-        <label>User a Sys Admin?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>BlockEdit</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No</defaultConnectorLabel>
+        <label>User a Sys Admin?</label>
+        <locationX>138</locationX>
+        <locationY>458</locationY>
+        <name>User_a_Sys_Admin</name>
         <rules>
-            <name>Yes4</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$User.ProfileId</leftValueReference>
@@ -1427,12 +1476,12 @@
                 <targetReference>Does_Opp_Have_Primary_Contact</targetReference>
             </connector>
             <label>Yes</label>
+            <name>Yes4</name>
         </rules>
     </decisions>
     <dynamicChoiceSets>
-        <name>AccountRelatedContacts</name>
         <dataType>String</dataType>
-        <displayField>Name</displayField>
+        <displayField>Name_Email__c</displayField>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -1441,64 +1490,77 @@
                 <elementReference>Get_Opportunity.AccountId</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>Inactive__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <name>AccountRelatedContacts</name>
         <object>Contact</object>
         <sortField>Name</sortField>
         <sortOrder>Asc</sortOrder>
+        <valueField>Contact_Id_18__c</valueField>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <collectionReference>Get_contacts</collectionReference>
+        <dataType>String</dataType>
+        <displayField>Name_Email__c</displayField>
+        <name>AccountRelatedContacts2</name>
+        <object>Contact</object>
         <valueField>Id</valueField>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
-        <name>DigitalInPersonLocationChoices</name>
         <dataType>Picklist</dataType>
-        <displayField xsi:nil="true"/>
-        <object xsi:nil="true"/>
+        <name>DigitalInPersonLocationChoices</name>
         <picklistField>Digital_or_in_person_location_pl__c</picklistField>
         <picklistObject>Opportunity</picklistObject>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
-        <name>PaymentType</name>
         <dataType>Picklist</dataType>
-        <displayField xsi:nil="true"/>
-        <object xsi:nil="true"/>
+        <name>PaymentType</name>
         <picklistField>Payment_Type__c</picklistField>
         <picklistObject>Opportunity</picklistObject>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
-        <name>softwareOnOrderPicklistValues</name>
         <dataType>Picklist</dataType>
-        <displayField xsi:nil="true"/>
-        <object xsi:nil="true"/>
+        <name>softwareOnOrderPicklistValues</name>
         <picklistField>Is_software_on_this_order__c</picklistField>
         <picklistObject>Opportunity</picklistObject>
     </dynamicChoiceSets>
-    <environments>Default</environments>
     <formulas>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE({!Get_Opportunity.End_User_Ids__c}, "[", ""), "]", "")</expression>
         <name>endUserIdsFormula</name>
-        <dataType>String</dataType>
-        <expression>SUBSTITUTE(SUBSTITUTE({!Get_Opportunity.End_User_Ids__c}, &quot;[&quot;, &quot;&quot;), &quot;]&quot;, &quot;&quot;)</expression>
     </formulas>
     <formulas>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE({!Get_Opportunity.End_User_Ids_hardware__c}, "[", ""), "]", "")</expression>
         <name>endUserIdsHWFormula</name>
-        <dataType>String</dataType>
-        <expression>SUBSTITUTE(SUBSTITUTE({!Get_Opportunity.End_User_Ids_hardware__c}, &quot;[&quot;, &quot;&quot;), &quot;]&quot;, &quot;&quot;)</expression>
     </formulas>
     <formulas>
-        <name>fHasErrors</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(AND({!Payment_Type}={!CreditCard}, ISNULL({!Contact_For_Payment_AP.selectedChoiceValues})), false, true)</expression>
+        <name>fContactForPaymentInputValid</name>
+    </formulas>
+    <formulas>
         <dataType>Boolean</dataType>
         <expression>IF(
 OR({!bErrHasInactiveProducts}, {!bErrMissingPaymentContact}),
 true, false)</expression>
+        <name>fHasErrors</name>
     </formulas>
     <formulas>
-        <name>fNeedsAdditionalCoursesUpload</name>
         <dataType>Boolean</dataType>
         <expression>AND (
-{!Are_there_additional_courses} = &quot;Yes&quot;,
-OR (ISPICKVAL({!Get_Opportunity.Are_there_additional_courses__c}, &quot;&quot;), ISPICKVAL({!Get_Opportunity.Are_there_additional_courses__c}, &quot;No&quot;)),
+{!Are_there_additional_courses} = "Yes",
+OR (ISPICKVAL({!Get_Opportunity.Are_there_additional_courses__c}, ""), ISPICKVAL({!Get_Opportunity.Are_there_additional_courses__c}, "No")),
 {!additionalCourseUploadCount} = 0
 )</expression>
+        <name>fNeedsAdditionalCoursesUpload</name>
     </formulas>
     <formulas>
-        <name>fNeedsAnyUpload</name>
         <dataType>Boolean</dataType>
         <expression>OR (
 {!fNeedsFormsUpload},
@@ -1507,124 +1569,125 @@ OR (ISPICKVAL({!Get_Opportunity.Are_there_additional_courses__c}, &quot;&quot;),
 {!fNeedsVendorPricingDetailsUpload},
 {!fNeedsAdditionalCoursesUpload}
 )</expression>
+        <name>fNeedsAnyUpload</name>
     </formulas>
     <formulas>
-        <name>fNeedsFormsUpload</name>
         <dataType>Boolean</dataType>
         <expression>AND (
-{!Forms_Both} = &quot;Yes&quot;,
-OR (ISPICKVAL({!Get_Opportunity.Forms__c}, &quot;&quot;), ISPICKVAL({!Get_Opportunity.Forms__c}, &quot;No&quot;)),
+{!Forms_Both} = "Yes",
+OR (ISPICKVAL({!Get_Opportunity.Forms__c}, ""), ISPICKVAL({!Get_Opportunity.Forms__c}, "No")),
 {!formsUploadCount} = 0
 )</expression>
+        <name>fNeedsFormsUpload</name>
     </formulas>
     <formulas>
-        <name>fNeedsPaymentTypeUpload</name>
         <dataType>Boolean</dataType>
         <expression>AND (
 NOT(ISBLANK({!Payment_Type})),
-{!Payment_Type} != &quot;Credit Card&quot;,
-OR (ISPICKVAL({!Get_Opportunity.Payment_Type__c}, &quot;&quot;), ISPICKVAL({!Get_Opportunity.Payment_Type__c}, &quot;Credit Card&quot;)),
+{!Payment_Type} != "Credit Card",
+OR (ISPICKVAL({!Get_Opportunity.Payment_Type__c}, ""), ISPICKVAL({!Get_Opportunity.Payment_Type__c}, "Credit Card")),
 {!paymentTypeUploadCount} = 0
 )</expression>
+        <name>fNeedsPaymentTypeUpload</name>
     </formulas>
     <formulas>
-        <name>fNeedsServicesUpload</name>
         <dataType>Boolean</dataType>
         <expression>AND (
-{!Are_services_products_on_this_order} = &quot;Yes&quot;,
-OR (ISPICKVAL({!Get_Opportunity.Are_services_products_on_this_order__c}, &quot;&quot;), ISPICKVAL({!Get_Opportunity.Are_services_products_on_this_order__c}, &quot;No&quot;)),
+{!Are_services_products_on_this_order} = "Yes",
+OR (ISPICKVAL({!Get_Opportunity.Are_services_products_on_this_order__c}, ""), ISPICKVAL({!Get_Opportunity.Are_services_products_on_this_order__c}, "No")),
 {!serviceUploadCount} = 0,
 {!bNeedsSpecSheet}
 )</expression>
+        <name>fNeedsServicesUpload</name>
     </formulas>
     <formulas>
-        <name>fNeedsVendorPricingDetailsUpload</name>
         <dataType>Boolean</dataType>
         <expression>AND (
-{!Vendor_Pricing_Details} = &quot;Yes&quot;,
-OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;No&quot;)),
+{!Vendor_Pricing_Details} = "Yes",
+OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, ""), ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, "No")),
 {!vendorPricingDetailsUploadCount} = 0
 )</expression>
+        <name>fNeedsVendorPricingDetailsUpload</name>
     </formulas>
     <formulas>
-        <name>passportOwnerIdsFormula</name>
         <dataType>String</dataType>
-        <expression>SUBSTITUTE(SUBSTITUTE({!Get_Opportunity.Passport_Owner_Ids__c}, &quot;[&quot;, &quot;&quot;), &quot;]&quot;, &quot;&quot;)</expression>
+        <expression>SUBSTITUTE(SUBSTITUTE({!Get_Opportunity.Passport_Owner_Ids__c}, "[", ""), "]", "")</expression>
+        <name>passportOwnerIdsFormula</name>
     </formulas>
     <formulas>
-        <name>selectedContactIdsFormula</name>
         <dataType>String</dataType>
         <expression>{!selectedContactIds}</expression>
+        <name>selectedContactIdsFormula</name>
     </formulas>
     <formulas>
-        <name>selectedContactNamesFormula</name>
         <dataType>String</dataType>
         <expression>{!selectedContactNames}</expression>
+        <name>selectedContactNamesFormula</name>
     </formulas>
     <formulas>
-        <name>selectedContactNetsuiteIdsFormula</name>
         <dataType>String</dataType>
         <expression>{!selectedContactNetsuiteIds}</expression>
+        <name>selectedContactNetsuiteIdsFormula</name>
     </formulas>
     <formulas>
-        <name>selEndUserHWContactIdsFormula</name>
         <dataType>String</dataType>
         <expression>{!selEndUserHWContactIds}</expression>
+        <name>selEndUserHWContactIdsFormula</name>
     </formulas>
     <formulas>
-        <name>selEndUserHWContactNamesFormula</name>
         <dataType>String</dataType>
         <expression>{!selEndUserHWContactNames}</expression>
+        <name>selEndUserHWContactNamesFormula</name>
     </formulas>
     <formulas>
-        <name>selEndUserHWContactNetsuiteIdsFormula</name>
         <dataType>String</dataType>
         <expression>{!selEndUserHWContactNetsuiteIds}</expression>
+        <name>selEndUserHWContactNetsuiteIdsFormula</name>
     </formulas>
     <formulas>
-        <name>selPassportOwnerContactIdsFormula</name>
         <dataType>String</dataType>
         <expression>{!selPassportOwnerContactIds}</expression>
+        <name>selPassportOwnerContactIdsFormula</name>
     </formulas>
     <formulas>
-        <name>selPassportOwnerContactNamesFormula</name>
         <dataType>String</dataType>
         <expression>{!selPassportOwnerNames}</expression>
+        <name>selPassportOwnerContactNamesFormula</name>
     </formulas>
     <formulas>
-        <name>selPassportOwnerContactNetsuitIdsFormula</name>
         <dataType>String</dataType>
         <expression>{!selPassportOwnerContactNetsuiteIds}</expression>
+        <name>selPassportOwnerContactNetsuitIdsFormula</name>
     </formulas>
     <formulas>
-        <name>selStudentContactIdsFormula</name>
         <dataType>String</dataType>
         <expression>{!selStudentContactIds}</expression>
+        <name>selStudentContactIdsFormula</name>
     </formulas>
     <formulas>
-        <name>selStudentContactNamesFormula</name>
         <dataType>String</dataType>
         <expression>{!selStudentContactNames}</expression>
+        <name>selStudentContactNamesFormula</name>
     </formulas>
     <formulas>
-        <name>selStudentContactNetsuiteIdsFormula</name>
         <dataType>String</dataType>
         <expression>{!selStudentContactNetsuiteIds}</expression>
+        <name>selStudentContactNetsuiteIdsFormula</name>
     </formulas>
     <formulas>
-        <name>studentIdsFormula</name>
         <dataType>String</dataType>
-        <expression>SUBSTITUTE(SUBSTITUTE({!Get_Opportunity.Student_Ids__c}, &quot;[&quot;, &quot;&quot;), &quot;]&quot;, &quot;&quot;)</expression>
+        <expression>SUBSTITUTE(SUBSTITUTE({!Get_Opportunity.Student_Ids__c}, "[", ""), "]", "")</expression>
+        <name>studentIdsFormula</name>
     </formulas>
     <interviewLabel>Opportunity | Screen Flow | View/Edit Order Management Fields {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Opportunity | Screen Flow | View/Edit Order Mgmt Fields</label>
     <loops>
-        <name>Loop_Products</name>
-        <label>Loop Products</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <collectionReference>Get_Opportunity_Products</collectionReference>
         <iterationOrder>Asc</iterationOrder>
+        <label>Loop Products</label>
+        <locationX>314</locationX>
+        <locationY>4670</locationY>
+        <name>Loop_Products</name>
         <nextValueConnector>
             <targetReference>inactive</targetReference>
         </nextValueConnector>
@@ -1633,12 +1696,12 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
         </noMoreValuesConnector>
     </loops>
     <loops>
-        <name>Loop_Through_Selected_End_User_HW_Contacts</name>
-        <label>Loop Through Selected End User HW Contacts</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <collectionReference>Get_Selected_End_User_Hardware_Contacts</collectionReference>
         <iterationOrder>Asc</iterationOrder>
+        <label>Loop Through Selected End User HW Contacts</label>
+        <locationX>182</locationX>
+        <locationY>7094</locationY>
+        <name>Loop_Through_Selected_End_User_HW_Contacts</name>
         <nextValueConnector>
             <targetReference>Add_Contact_Field_Values_to_Lists</targetReference>
         </nextValueConnector>
@@ -1647,12 +1710,12 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
         </noMoreValuesConnector>
     </loops>
     <loops>
-        <name>Loop_Through_Selected_End_User_SW_Contacts</name>
-        <label>Loop Through Selected End User SW Contacts</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <collectionReference>Get_Selected_End_User_Software_Contacts</collectionReference>
         <iterationOrder>Asc</iterationOrder>
+        <label>Loop Through Selected End User SW Contacts</label>
+        <locationX>182</locationX>
+        <locationY>6086</locationY>
+        <name>Loop_Through_Selected_End_User_SW_Contacts</name>
         <nextValueConnector>
             <targetReference>Add_Contact_Field_Values_to_Lists_Both</targetReference>
         </nextValueConnector>
@@ -1661,12 +1724,12 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
         </noMoreValuesConnector>
     </loops>
     <loops>
-        <name>Loop_Through_Selected_Passport_Owner_Contacts</name>
-        <label>Loop Through Selected Passport Owner Contacts</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <collectionReference>Get_Selected_Passport_Owner_Contacts</collectionReference>
         <iterationOrder>Asc</iterationOrder>
+        <label>Loop Through Selected Passport Owner Contacts</label>
+        <locationX>182</locationX>
+        <locationY>9110</locationY>
+        <name>Loop_Through_Selected_Passport_Owner_Contacts</name>
         <nextValueConnector>
             <targetReference>Copy_1_of_Add_Contact_Field_Values_to_Lists</targetReference>
         </nextValueConnector>
@@ -1675,12 +1738,12 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
         </noMoreValuesConnector>
     </loops>
     <loops>
-        <name>Loop_Through_Selected_Student_Contacts</name>
-        <label>Loop Through Selected Student Contacts</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <collectionReference>Get_Selected_Student_Contacts</collectionReference>
         <iterationOrder>Asc</iterationOrder>
+        <label>Loop Through Selected Student Contacts</label>
+        <locationX>182</locationX>
+        <locationY>8102</locationY>
+        <name>Loop_Through_Selected_Student_Contacts</name>
         <nextValueConnector>
             <targetReference>Add_Contact_Field_Values_to_Lists2</targetReference>
         </nextValueConnector>
@@ -1708,10 +1771,36 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
-        <name>Get_Opportunity</name>
-        <label>Get Opportunity</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>OM_Edit_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Opportunity.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Inactive__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <label>Get contacts</label>
+        <locationX>314</locationX>
+        <locationY>3638</locationY>
+        <name>Get_contacts</name>
+        <object>Contact</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>OM_Record_Detail_View_Only</targetReference>
@@ -1725,14 +1814,14 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
+        <label>Get Opportunity</label>
+        <locationX>314</locationX>
+        <locationY>134</locationY>
+        <name>Get_Opportunity</name>
         <object>Opportunity</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Opportunity_Products</name>
-        <label>Get Opportunity Products</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_Products</targetReference>
@@ -1746,14 +1835,14 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
+        <label>Get Opportunity Products</label>
+        <locationX>314</locationX>
+        <locationY>4562</locationY>
+        <name>Get_Opportunity_Products</name>
         <object>OpportunityLineItem</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Selected_End_User_Hardware_Contacts</name>
-        <label>Get Selected End User Hardware Contacts</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_Through_Selected_End_User_HW_Contacts</targetReference>
@@ -1763,18 +1852,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             <field>Id</field>
             <operator>In</operator>
             <value>
-                <elementReference>varHWusers</elementReference>
+                <elementReference>Convert_Hardware_EndUser_to_String_Collection.stringCollection</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
+        <label>Get Selected End User Hardware Contacts</label>
+        <locationX>182</locationX>
+        <locationY>6986</locationY>
+        <name>Get_Selected_End_User_Hardware_Contacts</name>
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Selected_End_User_Software_Contacts</name>
-        <label>Get Selected End User Software Contacts</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_Through_Selected_End_User_SW_Contacts</targetReference>
@@ -1784,18 +1873,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             <field>Id</field>
             <operator>In</operator>
             <value>
-                <elementReference>varEndUsers</elementReference>
+                <elementReference>Convert_Software_EndUser_to_String_Collection.stringCollection</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
+        <label>Get Selected End User Software Contacts</label>
+        <locationX>182</locationX>
+        <locationY>5978</locationY>
+        <name>Get_Selected_End_User_Software_Contacts</name>
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Selected_Passport_Owner_Contacts</name>
-        <label>Get Selected Passport Owner Contacts</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_Through_Selected_Passport_Owner_Contacts</targetReference>
@@ -1805,18 +1894,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             <field>Id</field>
             <operator>In</operator>
             <value>
-                <elementReference>varPassportOwners</elementReference>
+                <elementReference>Convert_Passport_Owner_to_String_Collection.stringCollection</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
+        <label>Get Selected Passport Owner Contacts</label>
+        <locationX>182</locationX>
+        <locationY>9002</locationY>
+        <name>Get_Selected_Passport_Owner_Contacts</name>
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Selected_Student_Contacts</name>
-        <label>Get Selected Student Contacts</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_Through_Selected_Student_Contacts</targetReference>
@@ -1826,18 +1915,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             <field>Id</field>
             <operator>In</operator>
             <value>
-                <elementReference>varStudents</elementReference>
+                <elementReference>Convert_Student_Contacts_to_String_Collection.stringCollection</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
+        <label>Get Selected Student Contacts</label>
+        <locationX>182</locationX>
+        <locationY>7994</locationY>
+        <name>Get_Selected_Student_Contacts</name>
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>Update_Opp_Fields</name>
-        <label>Update Opp Fields</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -1879,7 +1968,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
         <inputAssignments>
             <field>CLOSA_Contact__c</field>
             <value>
-                <elementReference>varClosaContact</elementReference>
+                <elementReference>CLOSA_Contact.selectedChoiceValues</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -1897,7 +1986,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
         <inputAssignments>
             <field>Contact_for_Payment_AP__c</field>
             <value>
-                <elementReference>varContactForPaymentAP</elementReference>
+                <elementReference>Contact_For_Payment_AP.selectedChoiceValues</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -2065,13 +2154,13 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
         <inputAssignments>
             <field>Scheduling_Contact__c</field>
             <value>
-                <elementReference>varSchedulingContact</elementReference>
+                <elementReference>Scheduling_Contact.selectedChoiceValues</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Shipping_Contact__c</field>
             <value>
-                <elementReference>varShippingContact</elementReference>
+                <elementReference>Shipping_Contact_HW.selectedChoiceValues</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -2083,7 +2172,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
         <inputAssignments>
             <field>SolidProfessor_Contact__c</field>
             <value>
-                <elementReference>VarSolidProfContact</elementReference>
+                <elementReference>SolidProfessor_Contact.selectedChoiceValues</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -2134,14 +2223,13 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                 <elementReference>Vendor_Pricing_Details</elementReference>
             </value>
         </inputAssignments>
+        <label>Update Opp Fields</label>
+        <locationX>314</locationX>
+        <locationY>9794</locationY>
+        <name>Update_Opp_Fields</name>
         <object>Opportunity</object>
     </recordUpdates>
-    <runInMode>DefaultMode</runInMode>
     <screens>
-        <name>BlockEdit</name>
-        <label>BlockEdit</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <allowBack>true</allowBack>
         <allowFinish>false</allowFinish>
         <allowPause>false</allowPause>
@@ -2150,18 +2238,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             <targetReference>Does_Opp_Have_Primary_Contact</targetReference>
         </connector>
         <fields>
-            <name>ErrorText</name>
-            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(250, 0, 0);&quot;&gt;Only System Administrators can edit this section at this stage of the Opportunity.&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;strong style="color: rgb(250, 0, 0);"&gt;Only System Administrators can edit this section at this stage of the Opportunity.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <name>ErrorText</name>
         </fields>
+        <label>BlockEdit</label>
+        <locationX>226</locationX>
+        <locationY>566</locationY>
+        <name>BlockEdit</name>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>OM_Edit_Screen</name>
-        <label>OM Edit Screen</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -2170,7 +2258,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             <targetReference>Check_ACR_Value</targetReference>
         </connector>
         <fields>
-            <name>TopButtonBarEdit</name>
             <extensionName>c:fsc_flowButtonBar</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
@@ -2200,22 +2287,20 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             <inputParameters>
                 <name>buttons</name>
                 <value>
-                    <stringValue>[{&quot;label&quot;:&quot;Cancel&quot;,&quot;value&quot;:&quot;Previous&quot;,&quot;iconPosition&quot;:&quot;left&quot;,&quot;variant&quot;:&quot;neutral&quot;,&quot;index&quot;:0},{&quot;label&quot;:&quot;Save&quot;,&quot;value&quot;:&quot;Next&quot;,&quot;iconPosition&quot;:&quot;left&quot;,&quot;variant&quot;:&quot;brand&quot;,&quot;index&quot;:1}]</stringValue>
+                    <stringValue>[{"label":"Cancel","value":"Previous","iconPosition":"left","variant":"neutral","index":0},{"label":"Save","value":"Next","iconPosition":"left","variant":"brand","index":1}]</stringValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <name>TopButtonBarEdit</name>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
         <fields>
-            <name>GeneralEdit</name>
             <fieldText>General</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>GeneralEdit_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Summary_Description_of_Order_Both</name>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Summary_Description_of_Order__c</elementReference>
@@ -2224,9 +2309,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Summary_Description_of_Order_Both</name>
                 </fields>
                 <fields>
-                    <name>Payment_Type</name>
                     <choiceReferences>CreditCard</choiceReferences>
                     <choiceReferences>PurchaseOrder</choiceReferences>
                     <choiceReferences>ACH_EFT_Wire</choiceReferences>
@@ -2237,12 +2322,12 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </defaultValue>
                     <fieldText>Payment Type</fieldText>
                     <fieldType>DropdownBox</fieldType>
-                    <helpText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Must include attachments if choosing Purchase Order, ACH/EFT/Wire or Signed Quote. Credit Card payment option requires the &quot;Contact for Payment/AP Contact&quot; field to be completed.&lt;/span&gt;&amp;nbsp;&lt;/p&gt;</helpText>
+                    <helpText>&lt;p&gt;&lt;span style="color: rgb(0, 0, 0);"&gt;Must include attachments if choosing Purchase Order, ACH/EFT/Wire or Signed Quote. Credit Card payment option requires the "Contact for Payment/AP Contact" field to be completed.&lt;/span&gt;&amp;nbsp;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Payment_Type</name>
                 </fields>
                 <fields>
-                    <name>PaymentTypeUpload</name>
                     <extensionName>forceContent:fileUpload</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -2275,8 +2360,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                             <elementReference>PaymentTypeFileIDs</elementReference>
                         </value>
                     </inputParameters>
-                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>PaymentTypeUpload</name>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>or</conditionLogic>
@@ -2304,52 +2390,25 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Contact_For_Payment_AP</name>
-                    <extensionName>c:contactLookupFlow</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
+                    <choiceReferences>AccountRelatedContacts</choiceReferences>
+                    <defaultValue>
+                        <elementReference>Get_Opportunity.Contact_for_Payment_AP__c</elementReference>
+                    </defaultValue>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>Contact For Payment / AP:</fieldText>
+                    <fieldType>ComponentChoice</fieldType>
                     <inputParameters>
-                        <name>fieldLabel</name>
+                        <name>placeholder</name>
                         <value>
-                            <stringValue>Contact For Payment / AP:</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>recordId</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>allowMultiselect</name>
-                        <value>
-                            <booleanValue>false</booleanValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>value</name>
-                        <value>
-                            <elementReference>varContactForPaymentAP</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>required</name>
-                        <value>
-                            <booleanValue>false</booleanValue>
+                            <stringValue>Search Contacts...</stringValue>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <outputParameters>
-                        <assignToReference>recordId</assignToReference>
-                        <name>recordId</name>
-                    </outputParameters>
-                    <outputParameters>
-                        <assignToReference>varContactForPaymentAP</assignToReference>
-                        <name>value</name>
-                    </outputParameters>
+                    <isRequired>false</isRequired>
+                    <name>Contact_For_Payment_AP</name>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
                 <fields>
-                    <name>Forms_Both</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -2358,12 +2417,12 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </defaultValue>
                     <fieldText>Forms:</fieldText>
                     <fieldType>DropdownBox</fieldType>
-                    <helpText>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 196pt;&quot; width=&quot;261&quot;&gt;&lt;colgroup&gt;&lt;col width=&quot;261&quot; style=&quot;width: 196pt;&quot;&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height=&quot;64&quot; style=&quot;height: 48pt;&quot;&gt;&lt;td height=&quot;64&quot; class=&quot;xl66&quot; width=&quot;261&quot; style=&quot;padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 48pt; width: 196pt;&quot;&gt;Purchase Order, ACH/EFT/Wire,&lt;br&gt;Signed Quote, Training Contact Spreadsheet, LOA etc&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;table class="ql-table-blob" border="0" style="width: 196pt;" width="261"&gt;&lt;colgroup&gt;&lt;col width="261" style="width: 196pt;"&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height="64" style="height: 48pt;"&gt;&lt;td height="64" class="xl66" width="261" style="padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 48pt; width: 196pt;"&gt;Purchase Order, ACH/EFT/Wire,&lt;br&gt;Signed Quote, Training Contact Spreadsheet, LOA etc&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Forms_Both</name>
                 </fields>
                 <fields>
-                    <name>Forms_Upload</name>
                     <extensionName>forceContent:fileUpload</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -2396,8 +2455,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                             <elementReference>Get_Opportunity.Id</elementReference>
                         </value>
                     </inputParameters>
-                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Forms_Upload</name>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
@@ -2411,16 +2471,16 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Additional_Notes_Both</name>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Additional_Notes__c</elementReference>
                     </defaultValue>
                     <fieldText>Additional Notes:</fieldText>
                     <fieldType>InputField</fieldType>
-                    <helpText>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 196pt;&quot; width=&quot;261&quot;&gt;&lt;colgroup&gt;&lt;col width=&quot;261&quot; style=&quot;width: 196pt;&quot;&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height=&quot;64&quot; style=&quot;height: 48pt;&quot;&gt;&lt;td height=&quot;64&quot; class=&quot;xl66&quot; width=&quot;261&quot; style=&quot;padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 48pt; width: 196pt;&quot;&gt;Please provide additional information that is not already covered in the other fields on this tab.&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;table class="ql-table-blob" border="0" style="width: 196pt;" width="261"&gt;&lt;colgroup&gt;&lt;col width="261" style="width: 196pt;"&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height="64" style="height: 48pt;"&gt;&lt;td height="64" class="xl66" width="261" style="padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 48pt; width: 196pt;"&gt;Please provide additional information that is not already covered in the other fields on this tab.&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Additional_Notes_Both</name>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -2429,19 +2489,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
+                <name>GeneralEdit_Column1</name>
             </fields>
             <isRequired>false</isRequired>
+            <name>GeneralEdit</name>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
         <fields>
-            <name>SoftwareEdit</name>
             <fieldText>Software</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>SoftwareEdit_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Is_software_on_this_order2</name>
                     <choiceReferences>softwareOnOrderPicklistValues</choiceReferences>
                     <dataType>String</dataType>
                     <defaultValue>
@@ -2451,72 +2510,26 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Is_software_on_this_order2</name>
                 </fields>
                 <fields>
-                    <name>End_User_s</name>
-                    <extensionName>c:contactLookupFlow</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
+                    <choiceReferences>AccountRelatedContacts2</choiceReferences>
+                    <defaultValue>
+                        <elementReference>SWEndUserStringIds</elementReference>
+                    </defaultValue>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>End User(s):</fieldText>
+                    <fieldType>ComponentMultiChoice</fieldType>
                     <inputParameters>
-                        <name>fieldLabel</name>
+                        <name>placeholder</name>
                         <value>
-                            <stringValue>End User(s):</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>allowMultiselect</name>
-                        <value>
-                            <booleanValue>true</booleanValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>values</name>
-                        <value>
-                            <elementReference>varEndUsers</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>recordId</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>required</name>
-                        <value>
-                            <booleanValue>true</booleanValue>
+                            <stringValue>Search Contacts...</stringValue>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <outputParameters>
-                        <assignToReference>varEndUsers</assignToReference>
-                        <name>values</name>
-                    </outputParameters>
-                    <outputParameters>
-                        <assignToReference>recordId</assignToReference>
-                        <name>recordId</name>
-                    </outputParameters>
-                    <visibilityRule>
-                        <conditionLogic>and</conditionLogic>
-                        <conditions>
-                            <leftValueReference>Is_software_on_this_order2</leftValueReference>
-                            <operator>EqualTo</operator>
-                            <rightValue>
-                                <elementReference>Yes</elementReference>
-                            </rightValue>
-                        </conditions>
-                    </visibilityRule>
-                </fields>
-                <fields>
-                    <name>Site_ID_Both</name>
-                    <dataType>String</dataType>
-                    <defaultValue>
-                        <elementReference>Get_Opportunity.Site_ID__c</elementReference>
-                    </defaultValue>
-                    <fieldText>Site ID:</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <name>End_User_s</name>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2529,37 +2542,44 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
+                    <dataType>String</dataType>
+                    <defaultValue>
+                        <elementReference>Get_Opportunity.Site_ID__c</elementReference>
+                    </defaultValue>
+                    <fieldText>Site ID:</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <name>Site_ID_Both</name>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Is_software_on_this_order2</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>Yes</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <choiceReferences>AccountRelatedContacts</choiceReferences>
+                    <defaultValue>
+                        <elementReference>Get_Opportunity.SolidProfessor_Contact__c</elementReference>
+                    </defaultValue>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>SolidProfessor Contact:</fieldText>
+                    <fieldType>ComponentChoice</fieldType>
+                    <inputParameters>
+                        <name>placeholder</name>
+                        <value>
+                            <stringValue>Search Contacts:</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
                     <name>SolidProfessor_Contact</name>
-                    <extensionName>c:contactLookupFlow</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
-                    <inputParameters>
-                        <name>fieldLabel</name>
-                        <value>
-                            <stringValue>SolidProfessor Contact:</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>value</name>
-                        <value>
-                            <elementReference>VarSolidProfContact</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>recordId</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <outputParameters>
-                        <assignToReference>VarSolidProfContact</assignToReference>
-                        <name>value</name>
-                    </outputParameters>
-                    <outputParameters>
-                        <assignToReference>recordId</assignToReference>
-                        <name>recordId</name>
-                    </outputParameters>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2572,37 +2592,23 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
+                    <choiceReferences>AccountRelatedContacts</choiceReferences>
+                    <defaultValue>
+                        <elementReference>Get_Opportunity.CLOSA_Contact__c</elementReference>
+                    </defaultValue>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>CLOSA Contact:</fieldText>
+                    <fieldType>ComponentChoice</fieldType>
+                    <inputParameters>
+                        <name>placeholder</name>
+                        <value>
+                            <stringValue>Search Contacts:</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
                     <name>CLOSA_Contact</name>
-                    <extensionName>c:contactLookupFlow</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
-                    <inputParameters>
-                        <name>fieldLabel</name>
-                        <value>
-                            <stringValue>CLOSA Contact:</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>value</name>
-                        <value>
-                            <elementReference>varClosaContact</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>recordId</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <outputParameters>
-                        <assignToReference>varClosaContact</assignToReference>
-                        <name>value</name>
-                    </outputParameters>
-                    <outputParameters>
-                        <assignToReference>recordId</assignToReference>
-                        <name>recordId</name>
-                    </outputParameters>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2615,7 +2621,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Discount_on_Order</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -2629,6 +2634,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                         <booleanValue>false</booleanValue>
                     </isDisabled>
                     <isRequired>true</isRequired>
+                    <name>Discount_on_Order</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2641,16 +2647,16 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Product_Type_Coupon_Code_Percentage</name>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Product_Type_Coupon_Code_Percentage__c</elementReference>
                     </defaultValue>
                     <fieldText>Product Type + Coupon Code + Percentage:</fieldText>
                     <fieldType>InputField</fieldType>
-                    <helpText>&lt;p&gt;&lt;span style=&quot;color: rgb(34, 34, 34);&quot;&gt;Please add details to align coupons, percentages, and the products together. Include approval name if applicable. Example PLC – PXDECP11514339 – 12% - Sales Manager Name&lt;/span&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;p&gt;&lt;span style="color: rgb(34, 34, 34);"&gt;Please add details to align coupons, percentages, and the products together. Include approval name if applicable. Example PLC – PXDECP11514339 – 12% - Sales Manager Name&lt;/span&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Product_Type_Coupon_Code_Percentage</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2670,7 +2676,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Changing_or_Adding_to_Existing_License_Both</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -2681,6 +2686,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Changing_or_Adding_to_Existing_License_Both</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2693,7 +2699,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Provide_current_SN_we_are_adjusting_Both</name>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Provide_current_SN_we_are_adjusting__c</elementReference>
@@ -2702,6 +2707,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Provide_current_SN_we_are_adjusting_Both</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2721,16 +2727,16 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Tenant</name>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Tenant__c</elementReference>
                     </defaultValue>
                     <fieldText>Tenant</fieldText>
                     <fieldType>InputField</fieldType>
-                    <helpText>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 196pt;&quot; width=&quot;261&quot;&gt;&lt;colgroup&gt;&lt;col width=&quot;261&quot; style=&quot;width: 196pt;&quot;&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height=&quot;43&quot; style=&quot;height: 32pt;&quot;&gt;&lt;td height=&quot;43&quot; class=&quot;xl66&quot; width=&quot;261&quot; style=&quot;padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;&quot;&gt;Please indicate the existing tenant for 3DX products if applicable.&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;table class="ql-table-blob" border="0" style="width: 196pt;" width="261"&gt;&lt;colgroup&gt;&lt;col width="261" style="width: 196pt;"&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height="43" style="height: 32pt;"&gt;&lt;td height="43" class="xl66" width="261" style="padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;"&gt;Please indicate the existing tenant for 3DX products if applicable.&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Tenant</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2750,7 +2756,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Coterming_to_Existing_Assets_Both</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -2761,6 +2766,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Coterming_to_Existing_Assets_Both</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2773,7 +2779,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>To_what_date_Both</name>
                     <dataType>Date</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Coterming_to_what_date__c</elementReference>
@@ -2782,6 +2787,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>To_what_date_Both</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2801,7 +2807,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Piracy_Order_Both</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -2812,6 +2817,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Piracy_Order_Both</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2824,7 +2830,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Case_ID_Both</name>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Case_ID__c</elementReference>
@@ -2833,6 +2838,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Case_ID_Both</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2852,7 +2858,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Does_this_order_require_ITAR_Compliance</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -2863,6 +2868,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Does_this_order_require_ITAR_Compliance</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2875,7 +2881,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>ACR</name>
                     <dataType>Boolean</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.ACR__c</elementReference>
@@ -2884,6 +2889,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>ACR</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2902,19 +2908,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
+                <name>SoftwareEdit_Column1</name>
             </fields>
             <isRequired>false</isRequired>
+            <name>SoftwareEdit</name>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
         <fields>
-            <name>TrainingEdit</name>
             <fieldText>Training</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>TrainingEdit_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Training_on_PO_Both</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -2923,12 +2928,12 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </defaultValue>
                     <fieldText>Are training products on this order?</fieldText>
                     <fieldType>DropdownBox</fieldType>
-                    <helpText>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 196pt;&quot; width=&quot;261&quot;&gt;&lt;colgroup&gt;&lt;col width=&quot;261&quot; style=&quot;width: 196pt;&quot;&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height=&quot;43&quot; style=&quot;height: 32pt;&quot;&gt;&lt;td height=&quot;43&quot; class=&quot;xl66&quot; width=&quot;261&quot; style=&quot;padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;&quot;&gt;Review and complete training fields&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;table class="ql-table-blob" border="0" style="width: 196pt;" width="261"&gt;&lt;colgroup&gt;&lt;col width="261" style="width: 196pt;"&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height="43" style="height: 32pt;"&gt;&lt;td height="43" class="xl66" width="261" style="padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;"&gt;Review and complete training fields&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Training_on_PO_Both</name>
                 </fields>
                 <fields>
-                    <name>Is_Corporate_Credits_or_Closed_Training_on_this_order</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -2939,6 +2944,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Is_Corporate_Credits_or_Closed_Training_on_this_order</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2951,37 +2957,23 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
+                    <choiceReferences>AccountRelatedContacts</choiceReferences>
+                    <defaultValue>
+                        <elementReference>Get_Opportunity.Scheduling_Contact__c</elementReference>
+                    </defaultValue>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>Scheduling Contact:</fieldText>
+                    <fieldType>ComponentChoice</fieldType>
+                    <inputParameters>
+                        <name>placeholder</name>
+                        <value>
+                            <stringValue>Search Contacts...</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
                     <name>Scheduling_Contact</name>
-                    <extensionName>c:contactLookupFlow</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
-                    <inputParameters>
-                        <name>fieldLabel</name>
-                        <value>
-                            <stringValue>Scheduling Contact:</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>value</name>
-                        <value>
-                            <elementReference>varSchedulingContact</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>recordId</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <outputParameters>
-                        <assignToReference>varSchedulingContact</assignToReference>
-                        <name>value</name>
-                    </outputParameters>
-                    <outputParameters>
-                        <assignToReference>recordId</assignToReference>
-                        <name>recordId</name>
-                    </outputParameters>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2994,43 +2986,23 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
+                    <choiceReferences>AccountRelatedContacts</choiceReferences>
+                    <defaultValue>
+                        <elementReference>passportOwnerDefaultString</elementReference>
+                    </defaultValue>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>Passport Owner(s):</fieldText>
+                    <fieldType>ComponentMultiChoice</fieldType>
+                    <inputParameters>
+                        <name>placeholder</name>
+                        <value>
+                            <stringValue>Search Contacts...</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
                     <name>Passport_Owner_s</name>
-                    <extensionName>c:contactLookupFlow</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
-                    <inputParameters>
-                        <name>fieldLabel</name>
-                        <value>
-                            <stringValue>Passport Owner(s):</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>recordId</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>allowMultiselect</name>
-                        <value>
-                            <booleanValue>true</booleanValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>values</name>
-                        <value>
-                            <elementReference>varPassportOwners</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <outputParameters>
-                        <assignToReference>recordId</assignToReference>
-                        <name>recordId</name>
-                    </outputParameters>
-                    <outputParameters>
-                        <assignToReference>varPassportOwners</assignToReference>
-                        <name>values</name>
-                    </outputParameters>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3043,7 +3015,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Is_the_student_already_enrolled_as_unpaid_Both</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -3054,6 +3025,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Is_the_student_already_enrolled_as_unpaid_Both</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3066,7 +3038,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Course_Name_Both</name>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Course_Name__c</elementReference>
@@ -3075,6 +3046,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Course_Name_Both</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3087,7 +3059,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Course_Date_Both</name>
                     <dataType>Date</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Course_Date__c</elementReference>
@@ -3096,6 +3067,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Course_Date_Both</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3108,7 +3080,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>DigitalOrInpersonLocation</name>
                     <choiceReferences>DigitalInPersonLocationChoices</choiceReferences>
                     <dataType>String</dataType>
                     <defaultValue>
@@ -3118,6 +3089,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>DigitalOrInpersonLocation</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3130,7 +3102,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>In_Person_Location</name>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.In_Person_Location__c</elementReference>
@@ -3139,6 +3110,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>In_Person_Location</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3158,43 +3130,23 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Student_s</name>
-                    <extensionName>c:contactLookupFlow</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
+                    <choiceReferences>AccountRelatedContacts</choiceReferences>
+                    <defaultValue>
+                        <elementReference>studentIdString</elementReference>
+                    </defaultValue>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>Student(s):</fieldText>
+                    <fieldType>ComponentMultiChoice</fieldType>
                     <inputParameters>
-                        <name>allowMultiselect</name>
+                        <name>placeholder</name>
                         <value>
-                            <booleanValue>true</booleanValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>values</name>
-                        <value>
-                            <elementReference>varStudents</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>recordId</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>fieldLabel</name>
-                        <value>
-                            <stringValue>Student(s):</stringValue>
+                            <stringValue>Search Contacts...</stringValue>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <outputParameters>
-                        <assignToReference>varStudents</assignToReference>
-                        <name>values</name>
-                    </outputParameters>
-                    <outputParameters>
-                        <assignToReference>recordId</assignToReference>
-                        <name>recordId</name>
-                    </outputParameters>
+                    <isRequired>false</isRequired>
+                    <name>Student_s</name>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3207,7 +3159,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Are_there_additional_courses</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -3216,9 +3167,10 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </defaultValue>
                     <fieldText>Are there additional courses?</fieldText>
                     <fieldType>DropdownBox</fieldType>
-                    <helpText>&lt;p&gt;&lt;span style=&quot;color: rgb(34, 34, 34);&quot;&gt;Please use the TRAINING ORDER SUBMISSION – MULTIPLE ENROLLMENTS.xls file in the Sales Hub.&lt;/span&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;p&gt;&lt;span style="color: rgb(34, 34, 34);"&gt;Please use the TRAINING ORDER SUBMISSION – MULTIPLE ENROLLMENTS.xls file in the Sales Hub.&lt;/span&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Are_there_additional_courses</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3231,7 +3183,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>AdditionalCourseUpload</name>
                     <extensionName>forceContent:fileUpload</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -3264,8 +3215,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                             <elementReference>Get_Opportunity.Id</elementReference>
                         </value>
                     </inputParameters>
-                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>AdditionalCourseUpload</name>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
@@ -3292,19 +3244,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
+                <name>TrainingEdit_Column1</name>
             </fields>
             <isRequired>false</isRequired>
+            <name>TrainingEdit</name>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
         <fields>
-            <name>ServicesEdit</name>
             <fieldText>Services</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>ServicesEdit_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Are_services_products_on_this_order</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -3313,12 +3264,12 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </defaultValue>
                     <fieldText>Are services products on this order?</fieldText>
                     <fieldType>DropdownBox</fieldType>
-                    <helpText>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 196pt;&quot; width=&quot;261&quot;&gt;&lt;colgroup&gt;&lt;col width=&quot;261&quot; style=&quot;width: 196pt;&quot;&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height=&quot;43&quot; style=&quot;height: 32pt;&quot;&gt;&lt;td height=&quot;43&quot; class=&quot;xl65&quot; width=&quot;261&quot; style=&quot;padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;&quot;&gt;Review and complete services fields.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;table class="ql-table-blob" border="0" style="width: 196pt;" width="261"&gt;&lt;colgroup&gt;&lt;col width="261" style="width: 196pt;"&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height="43" style="height: 32pt;"&gt;&lt;td height="43" class="xl65" width="261" style="padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;"&gt;Review and complete services fields.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Are_services_products_on_this_order</name>
                 </fields>
                 <fields>
-                    <name>ServicesUpload</name>
                     <extensionName>forceContent:fileUpload</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -3351,8 +3302,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                             <elementReference>Get_Opportunity.Id</elementReference>
                         </value>
                     </inputParameters>
-                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>ServicesUpload</name>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
@@ -3372,19 +3324,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
+                <name>ServicesEdit_Column1</name>
             </fields>
             <isRequired>false</isRequired>
+            <name>ServicesEdit</name>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
         <fields>
-            <name>HardwareEdit</name>
             <fieldText>Hardware</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>HardwareEdit_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Are_hardware_products_on_this_order</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -3393,48 +3344,29 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </defaultValue>
                     <fieldText>Are hardware and related products on this order?</fieldText>
                     <fieldType>DropdownBox</fieldType>
-                    <helpText>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 196pt;&quot; width=&quot;261&quot;&gt;&lt;colgroup&gt;&lt;col width=&quot;261&quot; style=&quot;width: 196pt;&quot;&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height=&quot;43&quot; style=&quot;height: 32pt;&quot;&gt;&lt;td height=&quot;43&quot; class=&quot;xl66&quot; width=&quot;261&quot; style=&quot;padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;&quot;&gt;Review and complete hardware fields&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;table class="ql-table-blob" border="0" style="width: 196pt;" width="261"&gt;&lt;colgroup&gt;&lt;col width="261" style="width: 196pt;"&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height="43" style="height: 32pt;"&gt;&lt;td height="43" class="xl66" width="261" style="padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;"&gt;Review and complete hardware fields&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Are_hardware_products_on_this_order</name>
                 </fields>
                 <fields>
-                    <name>End_User_HW</name>
-                    <extensionName>c:contactLookupFlow</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
+                    <choiceReferences>AccountRelatedContacts</choiceReferences>
+                    <defaultValue>
+                        <elementReference>HWendUserDefaultString</elementReference>
+                    </defaultValue>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>End User(s):</fieldText>
+                    <fieldType>ComponentMultiChoice</fieldType>
                     <inputParameters>
-                        <name>allowMultiselect</name>
+                        <name>placeholder</name>
                         <value>
-                            <booleanValue>true</booleanValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>values</name>
-                        <value>
-                            <elementReference>varHWusers</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>recordId</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>fieldLabel</name>
-                        <value>
-                            <stringValue>End User(s):</stringValue>
+                            <stringValue>Search Contacts...</stringValue>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <outputParameters>
-                        <assignToReference>varHWusers</assignToReference>
-                        <name>values</name>
-                    </outputParameters>
-                    <outputParameters>
-                        <assignToReference>recordId</assignToReference>
-                        <name>recordId</name>
-                    </outputParameters>
+                    <isRequired>false</isRequired>
+                    <name>End_User_HW</name>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3447,16 +3379,16 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Trade_In_Serial_Number_HW</name>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Trade_in_Serial_Number__c</elementReference>
                     </defaultValue>
                     <fieldText>Trade In Serial Number:</fieldText>
                     <fieldType>InputField</fieldType>
-                    <helpText>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 196pt;&quot; width=&quot;261&quot;&gt;&lt;colgroup&gt;&lt;col width=&quot;261&quot; style=&quot;width: 196pt;&quot;&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height=&quot;43&quot; style=&quot;height: 32pt;&quot;&gt;&lt;td height=&quot;43&quot; class=&quot;xl66&quot; width=&quot;261&quot; style=&quot;padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;&quot;&gt;Provide the Serial Number of the model that is being traded in during this sale.&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;table class="ql-table-blob" border="0" style="width: 196pt;" width="261"&gt;&lt;colgroup&gt;&lt;col width="261" style="width: 196pt;"&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height="43" style="height: 32pt;"&gt;&lt;td height="43" class="xl66" width="261" style="padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;"&gt;Provide the Serial Number of the model that is being traded in during this sale.&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Trade_In_Serial_Number_HW</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3469,37 +3401,23 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Shipping_Contact_HW</name>
-                    <extensionName>c:contactLookupFlow</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
+                    <choiceReferences>AccountRelatedContacts</choiceReferences>
+                    <defaultValue>
+                        <elementReference>Get_Opportunity.Shipping_Contact__c</elementReference>
+                    </defaultValue>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>Shipping Contact:</fieldText>
+                    <fieldType>ComponentChoice</fieldType>
                     <inputParameters>
-                        <name>value</name>
+                        <name>placeholder</name>
                         <value>
-                            <elementReference>varShippingContact</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>recordId</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>fieldLabel</name>
-                        <value>
-                            <stringValue>Shipping Contact:</stringValue>
+                            <stringValue>Search Contacts...</stringValue>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <outputParameters>
-                        <assignToReference>varShippingContact</assignToReference>
-                        <name>value</name>
-                    </outputParameters>
-                    <outputParameters>
-                        <assignToReference>recordId</assignToReference>
-                        <name>recordId</name>
-                    </outputParameters>
+                    <isRequired>false</isRequired>
+                    <name>Shipping_Contact_HW</name>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3512,16 +3430,16 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Dock_hours_HW</name>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>Get_Opportunity.Dock_Hours__c</elementReference>
                     </defaultValue>
                     <fieldText>Dock hours:</fieldText>
                     <fieldType>InputField</fieldType>
-                    <helpText>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 196pt;&quot; width=&quot;261&quot;&gt;&lt;colgroup&gt;&lt;col width=&quot;261&quot; style=&quot;width: 196pt;&quot;&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height=&quot;43&quot; style=&quot;height: 32pt;&quot;&gt;&lt;td height=&quot;43&quot; class=&quot;xl66&quot; width=&quot;261&quot; style=&quot;padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;&quot;&gt;Indicate the hours the dock open including timezone.&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;table class="ql-table-blob" border="0" style="width: 196pt;" width="261"&gt;&lt;colgroup&gt;&lt;col width="261" style="width: 196pt;"&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr height="43" style="height: 32pt;"&gt;&lt;td height="43" class="xl66" width="261" style="padding: 0px; color: black; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: bottom; height: 32pt; width: 196pt;"&gt;Indicate the hours the dock open including timezone.&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Dock_hours_HW</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3534,7 +3452,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Lift_Gate_or_Pallet_Jack_required_for_delivery_HW</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -3545,6 +3462,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Lift_Gate_or_Pallet_Jack_required_for_delivery_HW</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3557,7 +3475,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Vendor_Pricing_Details</name>
                     <choiceReferences>Yes</choiceReferences>
                     <choiceReferences>No</choiceReferences>
                     <dataType>String</dataType>
@@ -3566,9 +3483,10 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </defaultValue>
                     <fieldText>Vendor Pricing Details:</fieldText>
                     <fieldType>DropdownBox</fieldType>
-                    <helpText>&lt;p&gt;&lt;span style=&quot;color: rgb(34, 34, 34);&quot;&gt;Upload any special discount approval pricing emails, or SSYS quotes etc.&lt;/span&gt;&lt;/p&gt;</helpText>
+                    <helpText>&lt;p&gt;&lt;span style="color: rgb(34, 34, 34);"&gt;Upload any special discount approval pricing emails, or SSYS quotes etc.&lt;/span&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <name>Vendor_Pricing_Details</name>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3581,7 +3499,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <name>Special_Discount_Approval_HW</name>
                     <extensionName>forceContent:fileUpload</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -3614,8 +3531,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                             <elementReference>Get_Opportunity.Id</elementReference>
                         </value>
                     </inputParameters>
-                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Special_Discount_Approval_HW</name>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
@@ -3642,19 +3560,21 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
+                <name>HardwareEdit_Column1</name>
             </fields>
             <isRequired>false</isRequired>
+            <name>HardwareEdit</name>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
+        <label>OM Edit Screen</label>
+        <locationX>314</locationX>
+        <locationY>3746</locationY>
+        <name>OM_Edit_Screen</name>
         <nextOrFinishButtonLabel>Save</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>OM_Record_Detail_View_Only</name>
-        <label>OM Record Detail View Only</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -3662,7 +3582,6 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             <targetReference>Opp_already_sent_to_OM</targetReference>
         </connector>
         <fields>
-            <name>TopButtonBar</name>
             <extensionName>c:fsc_flowButtonBar</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
@@ -3692,22 +3611,20 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             <inputParameters>
                 <name>buttons</name>
                 <value>
-                    <stringValue>[{&quot;label&quot;:&quot;Edit&quot;,&quot;value&quot;:&quot;Edit&quot;,&quot;iconPosition&quot;:&quot;left&quot;,&quot;variant&quot;:&quot;brand&quot;,&quot;index&quot;:0}]</stringValue>
+                    <stringValue>[{"label":"Edit","value":"Edit","iconPosition":"left","variant":"brand","index":0}]</stringValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <name>TopButtonBar</name>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
         <fields>
-            <name>General</name>
             <fieldText>General</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>General_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>General_Section</name>
                     <extensionName>c:recordDetailFlowScreenComponent</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -3736,6 +3653,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>General_Section</name>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
                 <inputParameters>
@@ -3745,19 +3663,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
+                <name>General_Column1</name>
             </fields>
             <isRequired>false</isRequired>
+            <name>General</name>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
         <fields>
-            <name>Software</name>
             <fieldText>Software</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>Software_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Software_Section</name>
                     <extensionName>c:recordDetailFlowScreenComponent</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -3780,6 +3697,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Software_Section</name>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
                 <inputParameters>
@@ -3789,19 +3707,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
+                <name>Software_Column1</name>
             </fields>
             <isRequired>false</isRequired>
+            <name>Software</name>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
         <fields>
-            <name>Training</name>
             <fieldText>Training</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>Training_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Training_Section</name>
                     <extensionName>c:recordDetailFlowScreenComponent</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -3824,6 +3741,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Training_Section</name>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
                 <inputParameters>
@@ -3833,19 +3751,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
+                <name>Training_Column1</name>
             </fields>
             <isRequired>false</isRequired>
+            <name>Training</name>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
         <fields>
-            <name>Services</name>
             <fieldText>Services</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>Services_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Services_Section</name>
                     <extensionName>c:recordDetailFlowScreenComponent</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -3880,6 +3797,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Services_Section</name>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
                 <inputParameters>
@@ -3889,19 +3807,18 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
+                <name>Services_Column1</name>
             </fields>
             <isRequired>false</isRequired>
+            <name>Services</name>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
         <fields>
-            <name>Hardware</name>
             <fieldText>Hardware</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>Hardware_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Hardware_Section</name>
                     <extensionName>c:recordDetailFlowScreenComponent</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -3936,6 +3853,7 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <name>Hardware_Section</name>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
                 <inputParameters>
@@ -3945,19 +3863,21 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
+                <name>Hardware_Column1</name>
             </fields>
             <isRequired>false</isRequired>
+            <name>Hardware</name>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
+        <label>OM Record Detail View Only</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <name>OM_Record_Detail_View_Only</name>
         <nextOrFinishButtonLabel>Edit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>Prompt_For_Errors</name>
-        <label>Prompt For Errors</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <allowBack>true</allowBack>
         <allowFinish>false</allowFinish>
         <allowPause>false</allowPause>
@@ -3966,9 +3886,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             <targetReference>Have_End_User_Software_Contacts_Been_Selected</targetReference>
         </connector>
         <fields>
-            <name>thevalue</name>
-            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(251, 5, 5);&quot;&gt;Please fix the following errors before you can send this Opportunity to Order Management. &lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;strong style="color: rgb(251, 5, 5);"&gt;Please fix the following errors before you can send this Opportunity to Order Management. &lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <name>thevalue</name>
             <visibilityRule>
                 <conditionLogic>or</conditionLogic>
                 <conditions>
@@ -3981,9 +3901,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             </visibilityRule>
         </fields>
         <fields>
-            <name>PaymentTypeText</name>
-            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(241, 3, 3);&quot;&gt;Upload files supporting Payment Type&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style="color: rgb(241, 3, 3);"&gt;Upload files supporting Payment Type&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <name>PaymentTypeText</name>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -3996,9 +3916,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             </visibilityRule>
         </fields>
         <fields>
-            <name>FormsText</name>
-            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(241, 3, 3);&quot;&gt;Upload files supporting Forms&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style="color: rgb(241, 3, 3);"&gt;Upload files supporting Forms&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <name>FormsText</name>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -4011,9 +3931,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             </visibilityRule>
         </fields>
         <fields>
-            <name>AdditionalCoursesText</name>
-            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(247, 3, 3);&quot;&gt;Upload files supporting Additional Training Courses&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style="color: rgb(247, 3, 3);"&gt;Upload files supporting Additional Training Courses&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <name>AdditionalCoursesText</name>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -4026,9 +3946,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             </visibilityRule>
         </fields>
         <fields>
-            <name>ServicesText</name>
-            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(241, 3, 3);&quot;&gt;Upload files supporting Services&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style="color: rgb(241, 3, 3);"&gt;Upload files supporting Services&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <name>ServicesText</name>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -4041,9 +3961,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             </visibilityRule>
         </fields>
         <fields>
-            <name>VendorPricingDetailsText</name>
-            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(241, 3, 3);&quot;&gt;Upload files supporting Vendor Pricing Details&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style="color: rgb(241, 3, 3);"&gt;Upload files supporting Vendor Pricing Details&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <name>VendorPricingDetailsText</name>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -4056,9 +3976,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             </visibilityRule>
         </fields>
         <fields>
-            <name>MissingPaymentContactText</name>
-            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(247, 3, 3);&quot;&gt;The &lt;/span&gt;&lt;strong style=&quot;color: rgb(247, 3, 3);&quot;&gt;Contact for Payment / AP &lt;/strong&gt;&lt;span style=&quot;color: rgb(247, 3, 3);&quot;&gt;field is required when Payment Type is Credit Card. &lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style="color: rgb(247, 3, 3);"&gt;The &lt;/span&gt;&lt;strong style="color: rgb(247, 3, 3);"&gt;Contact for Payment / AP &lt;/strong&gt;&lt;span style="color: rgb(247, 3, 3);"&gt;field is required when Payment Type is Credit Card. &lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <name>MissingPaymentContactText</name>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -4071,9 +3991,9 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
             </visibilityRule>
         </fields>
         <fields>
-            <name>HasInactiveProductsText</name>
-            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: rgb(255, 0, 0); font-family: Roboto, sans-serif; font-size: 10pt;&quot;&gt;This Opportunity includes inactive Products. Please remove inactive Products from the Products list.&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldText>&lt;ul&gt;&lt;li&gt;&lt;span style="background-color: transparent; color: rgb(255, 0, 0); font-family: Roboto, sans-serif; font-size: 10pt;"&gt;This Opportunity includes inactive Products. Please remove inactive Products from the Products list.&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <name>HasInactiveProductsText</name>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -4085,427 +4005,354 @@ OR (ISPICKVAL({!Get_Opportunity.Vendor_Pricing_Details__c}, &quot;&quot;), ISPIC
                 </conditions>
             </visibilityRule>
         </fields>
+        <label>Prompt For Errors</label>
+        <locationX>182</locationX>
+        <locationY>5570</locationY>
+        <name>Prompt_For_Errors</name>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
         <connector>
             <targetReference>Get_Opportunity</targetReference>
         </connector>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>ACRValue</name>
-        <dataType>Boolean</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
         <value>
             <booleanValue>false</booleanValue>
         </value>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>additionalCourseFileIDs</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>additionalCourseUploadCount</name>
-        <dataType>Number</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
         <scale>2</scale>
     </variables>
     <variables>
-        <name>AllContentDocumentIds</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>true</isInput>
-        <isOutput>true</isOutput>
-    </variables>
-    <variables>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>bErrHasInactiveProducts</name>
-        <dataType>Boolean</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
         <value>
             <booleanValue>false</booleanValue>
         </value>
     </variables>
     <variables>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>bErrMissingPaymentContact</name>
-        <dataType>Boolean</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
         <value>
             <booleanValue>false</booleanValue>
         </value>
     </variables>
     <variables>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>bNeedsSpecSheet</name>
-        <dataType>Boolean</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
         <value>
             <booleanValue>false</booleanValue>
         </value>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>endUserDefaultsText</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>endUserIdsCleaned</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>endUsersHWDefaultsText</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>endUsersHWIdsCleaned</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>exceptionFileIDs</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>exceptionUploadCount</name>
+        <scale>2</scale>
+    </variables>
+    <variables>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-        <scale>2</scale>
-    </variables>
-    <variables>
         <name>formsUploadCount</name>
-        <dataType>Number</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
         <scale>2</scale>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>HWendUserDefaultString</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>passportOwnerDefaultsText</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>passportOwnerDefaultString</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>passportOwnerIdsCleaned</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
-        <name>PaymentTypeFileIDs</name>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+        <name>PaymentTypeFileIDs</name>
     </variables>
     <variables>
-        <name>paymentTypeUploadCount</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+        <name>paymentTypeUploadCount</name>
         <scale>2</scale>
     </variables>
     <variables>
-        <name>recordId</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+        <name>recordId</name>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>selectedContactIds</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selectedContactNames</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selectedContactNetsuiteIds</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selEndUserHWContactIds</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selEndUserHWContactNames</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selEndUserHWContactNetsuiteIds</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selPassportOwnerContactIds</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selPassportOwnerContactNetsuiteIds</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selPassportOwnerNames</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selStudentContactIds</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selStudentContactNames</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>selStudentContactNetsuiteIds</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>servicesFileIds</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>serviceUploadCount</name>
-        <dataType>Number</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
         <scale>2</scale>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>Special_Discount_File_Id</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>Strataforce_American_File_Id</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>Strataforce_Quote_File_Id</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>strataforceAmericanUploadCount</name>
+        <scale>2</scale>
+    </variables>
+    <variables>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-        <scale>2</scale>
-    </variables>
-    <variables>
         <name>strataforceQuoteUploadCount</name>
-        <dataType>Number</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
         <scale>2</scale>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>studentDefaultsText</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>studentIdsCleaned</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>studentIdString</name>
+    </variables>
+    <variables>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
         <name>SWEndUserStringIds</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
         <name>Upload_Forms_Id</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
-        <name>varClosaContact</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varContactForPaymentAP</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varEndUsers</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varHWusers</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varMULTIContactForPaymentAP</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varPassportOwners</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varSchedulingContact</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varShippingContact</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>VarSolidProfContact</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>varStudents</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>vendorPricingDetailsUploadCount</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+        <name>vendorPricingDetailsUploadCount</name>
         <scale>2</scale>
     </variables>
 </Flow>

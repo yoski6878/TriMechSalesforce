@@ -7,7 +7,11 @@ Nothing was deployed when this backup was taken.
 The current Production versions of everything the release overwrites:
 
 - `classes/BridgeITOpportunityEventHandler`
-- `flows/Opportunity_Screen_Flow_View_Edit_Order_Mgmt_Fields` (Production active version **15**)
+- `flows/Opportunity_Screen_Flow_View_Edit_Order_Mgmt_Fields`: Production **active version 15**.
+  A normal retrieve returns a flow's *latest* version, which in Production is an unactivated
+  **draft v18** (Luigi Fumagalli, May 2026). v15 was read by version through the Tooling API and
+  converted to XML. The converter was checked against two versions retrieved in full and matched exactly.
+  The v18 draft is kept for reference as `…-v18-draft.flow-meta.xml.txt` (renamed so it can't be deployed).
 - `layouts/`: the Opportunity Lead, Opportunity, and Read-Only for Reps layouts
 - `objects/Opportunity/recordTypes/`: Lead, Opportunity, Opportunity_Read_Only, including the
   picklist values and defaults for Payment Type, LeadSource and the "on this order?" and Forms fields
