@@ -87,4 +87,109 @@ private class ProposalRevertToDraftOnLineAddTest {
         Assert.areEqual('In Review', r.Status, 'In Review is out of scope for now');
         Assert.areEqual('In Process', r.Approval_Status__c);
     }
+
+    // --- Edits and deletes: only High Offender / New Hire / GP $50K+ approvals revert ---
+
+    /** Approved proposal with one existing line, approved for the given reason. */
+    private static Quote approvedWithLine(String reason) {
+        Quote q = makeQuote('Draft', 'Not Started');
+        insert line(q.Id);
+        update new Quote(Id = q.Id, Status = 'In Review', Approval_Status__c = 'In Process', Approval_Reason__c = reason);
+        update new Quote(Id = q.Id, Status = 'Approved', Approval_Status__c = 'Approved', Approved_Date__c = Datetime.now());
+        return q;
+    }
+
+    private static QuoteLineItem lineOf(Id quoteId) {
+        return [SELECT Id, Quantity, UnitPrice, Discount FROM QuoteLineItem WHERE QuoteId = :quoteId LIMIT 1];
+    }
+
+    @isTest
+    static void editingQuantityOnHighRiskProposalRevertsToDraft() {
+        setupCatalog();
+        Quote q = approvedWithLine('New hire (within 6 months); Discount over threshold');
+
+        Test.startTest();
+        update new QuoteLineItem(Id = lineOf(q.Id).Id, Quantity = 5);
+        Test.stopTest();
+
+        Quote after = [SELECT Status, Approval_Status__c, Approved_Date__c FROM Quote WHERE Id = :q.Id];
+        Assert.areEqual('Draft', after.Status, 'New hire approval: any line edit needs reapproval');
+        Assert.areEqual('Not Started', after.Approval_Status__c);
+        Assert.isNull(after.Approved_Date__c);
+    }
+
+    @isTest
+    static void editingSalesPriceOnHighOffenderProposalRevertsToDraft() {
+        setupCatalog();
+        Quote q = approvedWithLine('High-offender rep');
+
+        Test.startTest();
+        update new QuoteLineItem(Id = lineOf(q.Id).Id, UnitPrice = 150.00);
+        Test.stopTest();
+
+        Assert.areEqual('Draft', [SELECT Status FROM Quote WHERE Id = :q.Id].Status);
+    }
+
+    @isTest
+    static void editingDiscountOnHighGpProposalRevertsToDraft() {
+        setupCatalog();
+        Quote q = approvedWithLine('Gross profit at or over threshold');
+
+        Test.startTest();
+        update new QuoteLineItem(Id = lineOf(q.Id).Id, Discount = 5);
+        Test.stopTest();
+
+        Assert.areEqual('Draft', [SELECT Status FROM Quote WHERE Id = :q.Id].Status);
+    }
+
+    @isTest
+    static void deletingLineOnHighRiskProposalRevertsToDraft() {
+        setupCatalog();
+        Quote q = approvedWithLine('High-offender rep');
+        insert line(q.Id); // reverts (add rule); approve again so the delete is what we test
+        update new Quote(Id = q.Id, Status = 'In Review', Approval_Status__c = 'In Process');
+        update new Quote(Id = q.Id, Status = 'Approved', Approval_Status__c = 'Approved', Approved_Date__c = Datetime.now());
+
+        Test.startTest();
+        delete lineOf(q.Id);
+        Test.stopTest();
+
+        Assert.areEqual('Draft', [SELECT Status FROM Quote WHERE Id = :q.Id].Status);
+    }
+
+    @isTest
+    static void editingOrDeletingOnOtherApprovalsStaysApproved() {
+        setupCatalog();
+        Quote discountOnly = approvedWithLine('Discount over threshold; Renewal item');
+        Quote autoApproved = approvedWithLine('No approval criteria met - auto-approved');
+
+        Test.startTest();
+        update new QuoteLineItem(Id = lineOf(discountOnly.Id).Id, Quantity = 3, UnitPrice = 120.00);
+        delete lineOf(autoApproved.Id);
+        Test.stopTest();
+
+        Assert.areEqual('Approved', [SELECT Status FROM Quote WHERE Id = :discountOnly.Id].Status,
+            'Non high-risk approvals only revert when a line is added');
+        Assert.areEqual('Approved', [SELECT Status FROM Quote WHERE Id = :autoApproved.Id].Status);
+    }
+
+    @isTest
+    static void editingUnwatchedFieldDoesNotRevert() {
+        setupCatalog();
+        Quote q = approvedWithLine('High-offender rep');
+
+        Test.startTest();
+        update new QuoteLineItem(Id = lineOf(q.Id).Id, Description = 'Note only');
+        Test.stopTest();
+
+        Assert.areEqual('Approved', [SELECT Status FROM Quote WHERE Id = :q.Id].Status,
+            'Only Quantity, Sales Price and Discount changes count');
+    }
+
+    @isTest
+    static void highRiskReasonMatching() {
+        Assert.isTrue(ProposalRevertToDraftOnLineAdd.isHighRisk('Discount over threshold; Gross profit at or over threshold'));
+        Assert.isFalse(ProposalRevertToDraftOnLineAdd.isHighRisk('License change - upgrade'));
+        Assert.isFalse(ProposalRevertToDraftOnLineAdd.isHighRisk(null));
+    }
 }

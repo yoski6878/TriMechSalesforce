@@ -31,4 +31,14 @@ trigger QuoteLineItem_Trigger on QuoteLineItem (after delete, after insert, afte
         QuoteLineItem_Trigger.callFutureToUpdateOLIs(trigger.new);
         // QuoteLineItem_Trigger.afterUpdate(trigger.new);
     }
+
+    // Project 790: editing (Quantity, Sales Price, Discount) or deleting a line on an Approved
+    // proposal approved for High Offender / New Hire / GP $50K+ sends it back to Draft.
+    // Outside the run-once guard so every 200-record chunk is checked.
+    if(trigger.isAfter && trigger.isUpdate){
+        ProposalRevertToDraftOnLineAdd.afterUpdate(trigger.new, trigger.oldMap);
+    }
+    if(trigger.isAfter && trigger.isDelete){
+        ProposalRevertToDraftOnLineAdd.afterDelete(trigger.old);
+    }
 }

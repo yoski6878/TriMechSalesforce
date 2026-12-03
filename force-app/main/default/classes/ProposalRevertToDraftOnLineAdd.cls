@@ -1,17 +1,21 @@
 /**
- * Project 790: when a product line is added to an Approved proposal (Quote), send the
- * proposal back to Draft so it has to be resubmitted for approval.
+ * Project 790: send an Approved proposal (Quote) back to Draft when its product lines change,
+ * so it has to be resubmitted for approval.
+ *
+ * Rules (agreed with the business owner 2026-12-03):
+ *   - Adding a line reverts any Approved proposal.
+ *   - Editing Quantity, Sales Price or Discount on a line, or deleting a line, reverts only
+ *     proposals whose approval was triggered by a high-risk condition: High-offender rep,
+ *     New hire (within 6 months), or Gross profit at or over the $50K threshold. These are
+ *     read from Approval_Reason__c, which Quote_Evaluate_Approval_Rules writes on submit.
+ *   - Not handled (on hold): an edit that pushes a lower-GP proposal over $50K.
  *
  * Resetting Approval_Status__c also resets Opportunity.Primary_Proposal_Status__c through
  * Quote_Update_Opportunity_Primary_Proposal_Status, so Send to Order Management stays
  * blocked until the proposal is approved again.
  *
- * Scope (agreed 2026-12-02): line inserts only. Edits and deletes of existing lines, and
- * proposals that are Accepted or In Review, are not handled yet.
- *
- * Called from QuoteLineItem_Trigger after insert, outside its run-once guard, so every
- * 200-record chunk is checked. Safe to run more than once: a proposal already in Draft
- * is skipped.
+ * Called from QuoteLineItem_Trigger outside its run-once guards, so every 200-record chunk is
+ * checked. Safe to run more than once: a proposal already in Draft is skipped.
  */
 public without sharing class ProposalRevertToDraftOnLineAdd {
 
@@ -19,19 +23,53 @@ public without sharing class ProposalRevertToDraftOnLineAdd {
     public static final String DRAFT = 'Draft';
     public static final String NOT_STARTED = 'Not Started';
 
+    /** Approval_Reason__c fragments that make any line change require reapproval. */
+    public static final List<String> HIGH_RISK_REASONS = new List<String>{
+        'High-offender rep',
+        'New hire (within 6 months)',
+        'Gross profit at or over threshold'
+    };
+
     public static void afterInsert(List<QuoteLineItem> newLines) {
-        Set<Id> quoteIds = new Set<Id>();
+        revert(quoteIdsOf(newLines), false);
+    }
+
+    public static void afterUpdate(List<QuoteLineItem> newLines, Map<Id, QuoteLineItem> oldMap) {
+        List<QuoteLineItem> changed = new List<QuoteLineItem>();
         for (QuoteLineItem line : newLines) {
+            QuoteLineItem old = oldMap.get(line.Id);
+            if (old != null && (line.Quantity != old.Quantity
+                    || line.UnitPrice != old.UnitPrice
+                    || line.Discount != old.Discount)) {
+                changed.add(line);
+            }
+        }
+        revert(quoteIdsOf(changed), true);
+    }
+
+    public static void afterDelete(List<QuoteLineItem> oldLines) {
+        revert(quoteIdsOf(oldLines), true);
+    }
+
+    private static Set<Id> quoteIdsOf(List<QuoteLineItem> lines) {
+        Set<Id> quoteIds = new Set<Id>();
+        for (QuoteLineItem line : lines) {
             if (line.QuoteId != null) {
                 quoteIds.add(line.QuoteId);
             }
         }
+        return quoteIds;
+    }
+
+    private static void revert(Set<Id> quoteIds, Boolean highRiskOnly) {
         if (quoteIds.isEmpty()) {
             return;
         }
-
         List<Quote> toRevert = new List<Quote>();
-        for (Quote q : [SELECT Id FROM Quote WHERE Id IN :quoteIds AND Status = :APPROVED]) {
+        for (Quote q : [SELECT Id, Approval_Reason__c FROM Quote WHERE Id IN :quoteIds AND Status = :APPROVED]) {
+            if (highRiskOnly && !isHighRisk(q.Approval_Reason__c)) {
+                continue;
+            }
             toRevert.add(new Quote(
                 Id = q.Id,
                 Status = DRAFT,
@@ -45,5 +83,18 @@ public without sharing class ProposalRevertToDraftOnLineAdd {
         if (!toRevert.isEmpty()) {
             update toRevert;
         }
+    }
+
+    @TestVisible
+    private static Boolean isHighRisk(String reason) {
+        if (String.isBlank(reason)) {
+            return false;
+        }
+        for (String fragment : HIGH_RISK_REASONS) {
+            if (reason.containsIgnoreCase(fragment)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
