@@ -186,6 +186,47 @@ private class ProposalRevertToDraftOnLineAddTest {
             'Only Quantity, Sales Price and Discount changes count');
     }
 
+    // --- Edit pushes GP to $50K or more: reverts even when approved for another reason ---
+
+    @isTest
+    static void editPushingGpOverThresholdRevertsToDraft() {
+        setupCatalog();
+        Quote q = approvedWithLine('No approval criteria met - auto-approved');
+
+        Test.startTest();
+        update new QuoteLineItem(Id = lineOf(q.Id).Id, Quantity = 300); // 300 x $200 = $60K
+        Test.stopTest();
+
+        Assert.areEqual('Draft', [SELECT Status FROM Quote WHERE Id = :q.Id].Status,
+            'GP now at or over $50K meets an approval condition');
+    }
+
+    @isTest
+    static void editStayingUnderGpThresholdStaysApproved() {
+        setupCatalog();
+        Quote q = approvedWithLine('Discount over threshold');
+
+        Test.startTest();
+        update new QuoteLineItem(Id = lineOf(q.Id).Id, Quantity = 200); // $40K
+        Test.stopTest();
+
+        Assert.areEqual('Approved', [SELECT Status FROM Quote WHERE Id = :q.Id].Status);
+    }
+
+    @isTest
+    static void exemptOwnerOverGpThresholdStaysApproved() {
+        setupCatalog();
+        update new Opportunity(Id = opportunityId, Exempt_From_Proposal_Approval__c = true);
+        Quote q = approvedWithLine('Exempt owner - approval not required');
+
+        Test.startTest();
+        update new QuoteLineItem(Id = lineOf(q.Id).Id, Quantity = 300);
+        Test.stopTest();
+
+        Assert.areEqual('Approved', [SELECT Status FROM Quote WHERE Id = :q.Id].Status,
+            'Exempt owners auto-approve on resubmit, so no revert');
+    }
+
     @isTest
     static void highRiskReasonMatching() {
         Assert.isTrue(ProposalRevertToDraftOnLineAdd.isHighRisk('Discount over threshold; Gross profit at or over threshold'));
