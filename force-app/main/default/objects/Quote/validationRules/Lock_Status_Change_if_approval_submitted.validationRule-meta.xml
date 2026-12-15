@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+        <fullName>Lock_Status_Change_if_approval_submitted</fullName>
+        <active>true</active>
+        <description>Restrict status changes to any other status while the proposal is in the approval process.</description>
+        <errorConditionFormula>AND(
+PRIORVALUE( Is_Submitted__c ),
+ISPICKVAL( PRIORVALUE( Status ), &quot;In Review&quot; ),
+ISPICKVAL( PRIORVALUE( Approval_Status__c ), &quot;In Process&quot; ),
+NOT( Opportunity.Exempt_From_Proposal_Approval__c ),
+OR(
+ISCHANGED( Status ),
+ISCHANGED( Approval_Status__c ),
+ISCHANGED( Terms__c ),
+ISCHANGED( Tax ),
+ISCHANGED( CurrencyIsoCode ),
+ISCHANGED( ShippingHandling ),
+ISCHANGED( Subtotal ),
+ISCHANGED( TotalPrice ),
+ISCHANGED( AVA_SFCLOUD__ShippingHandling_Tax__c ),
+ISCHANGED( AVA_SFCLOUD__Calculate_Tax__c ),
+ISCHANGED( AVA_SFCLOUD__Tax_Date__c ),
+ISCHANGED( AVA_SFCLOUD__AvaTax_Message__c ),
+ISCHANGED( AVA_SFCLOUD__AvaTax_Doc_Status__c ),
+ISCHANGED( ContactId ),
+ISCHANGED( Phone ),
+ISCHANGED( Email ),
+ISCHANGED( Fax ),
+ISCHANGED( BillingName ),
+ISCHANGED( BillingStreet ),
+ISCHANGED( BillingCity ),
+ISCHANGED( BillingState ),
+ISCHANGED( BillingPostalCode ),
+ISCHANGED( BillingCountry ),
+ISCHANGED( ShippingName ),
+ISCHANGED( ShippingStreet ),
+ISCHANGED( ShippingCity ),
+ISCHANGED( ShippingState ),
+ISCHANGED( ShippingPostalCode ),
+ISCHANGED( ShippingCountry ),
+ISCHANGED( NetSuite_Proposal_Id_IO__c ),
+ISCHANGED( Skip_Export__c ),
+ISCHANGED( NetSuite_Proposal_Number__c ),
+ISCHANGED( Expected_Close_Date__c ),
+ISCHANGED( Client_Age__c ),
+ISCHANGED( Commissionable_GP__c ),
+ISCHANGED( Account_NetSuite_Id_IO__c ),
+ISCHANGED( Needs_GP_Adjustment__c )
+)
+)</errorConditionFormula>
+        <errorMessage>This proposal is in review and can&apos;t be changed. Recall it from the Approval History section to make edits.</errorMessage>
+    </ValidationRule>
