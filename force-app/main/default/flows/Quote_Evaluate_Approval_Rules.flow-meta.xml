@@ -3,6 +3,61 @@
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
+        <name>Add_Applications_Discount_Amount</name>
+        <label>Add Applications Discount Amount</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ApplicationsDiscountAmount</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>CurrentLineAbsoluteTotal</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Lines</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_Applications_Product_Total</name>
+        <label>Add Applications Product Total</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ApplicationsProductTotal</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Lines.TotalPrice</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Line_Discounted</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Applications_Discount_Code</name>
+        <label>Applications Discount Code Over Threshold</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ApprovalRequired</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReasonBuilder</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>Applications discount code over threshold; </stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Finalize</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_Conversion</name>
         <label>Conversion Item</label>
         <locationX>0</locationX>
@@ -46,61 +101,6 @@
         </assignmentItems>
         <connector>
             <targetReference>Finalize</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Assign_Applications_Discount_Code</name>
-        <label>Applications Discount Code Over Threshold</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>ApprovalRequired</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>ReasonBuilder</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Applications discount code over threshold; </stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Finalize</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Add_Applications_Discount_Amount</name>
-        <label>Add Applications Discount Amount</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>ApplicationsDiscountAmount</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>CurrentLineAbsoluteTotal</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Loop_Lines</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Add_Applications_Product_Total</name>
-        <label>Add Applications Product Total</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>ApplicationsProductTotal</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>Loop_Lines.TotalPrice</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Line_Discounted</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -336,6 +336,31 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Check_Applications_Discount_Code</name>
+        <label>Applications Discount Code Over Threshold?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Finalize</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Applications_Discount_Code_Over_Threshold</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ApplicationsDiscountPercent</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <elementReference>DiscountThreshold</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Applications_Discount_Code</targetReference>
+            </connector>
+            <label>Over Threshold</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_GP</name>
         <label>GP At Or Over Threshold?</label>
         <locationX>0</locationX>
@@ -411,31 +436,6 @@
         </rules>
     </decisions>
     <decisions>
-        <name>Check_Applications_Discount_Code</name>
-        <label>Applications Discount Code Over Threshold?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Finalize</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>No</defaultConnectorLabel>
-        <rules>
-            <name>Applications_Discount_Code_Over_Threshold</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>ApplicationsDiscountPercent</leftValueReference>
-                <operator>GreaterThan</operator>
-                <rightValue>
-                    <elementReference>DiscountThreshold</elementReference>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Assign_Applications_Discount_Code</targetReference>
-            </connector>
-            <label>Over Threshold</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Finalize</name>
         <label>Any Rule Matched?</label>
         <locationX>0</locationX>
@@ -483,56 +483,6 @@
                 <targetReference>Loop_Lines</targetReference>
             </connector>
             <label>Has Lines</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Is_Exempt</name>
-        <label>Owner Exempt?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Get_Owner</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Not Exempt</defaultConnectorLabel>
-        <rules>
-            <name>Is_Exempt_Yes</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Get_Opportunity.Exempt_From_Proposal_Approval__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Assign_Exempt</targetReference>
-            </connector>
-            <label>Exempt</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Is_Offender</name>
-        <label>High Offender?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Check_GP</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Not In Group</defaultConnectorLabel>
-        <rules>
-            <name>Is_Offender_Yes</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Get_Offender_Member</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Assign_Offender</targetReference>
-            </connector>
-            <label>High Offender</label>
         </rules>
     </decisions>
     <decisions>
@@ -597,6 +547,56 @@
                 <targetReference>Add_Applications_Product_Total</targetReference>
             </connector>
             <label>Application Solutions</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Exempt</name>
+        <label>Owner Exempt?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_Owner</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Exempt</defaultConnectorLabel>
+        <rules>
+            <name>Is_Exempt_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Opportunity.Exempt_From_Proposal_Approval__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Exempt</targetReference>
+            </connector>
+            <label>Exempt</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Offender</name>
+        <label>High Offender?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_GP</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not In Group</defaultConnectorLabel>
+        <rules>
+            <name>Is_Offender_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Offender_Member</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Offender</targetReference>
+            </connector>
+            <label>High Offender</label>
         </rules>
     </decisions>
     <decisions>
@@ -724,7 +724,7 @@
             <label>Upgrade</label>
         </rules>
     </decisions>
-    <description>Project 790 change request: decides whether a proposal needs manager approval. Read-only - it only returns ApprovalRequired and ApprovalReason. Rules (any one triggers approval): new-hire owner (0-6 months from User.Hire_Date__c), owner in public group Proposal_Approval_High_Offenders, proposal Gross Profit (Quote.Gross_Profit__c) or opportunity Gross Profit (Opportunity.Gross_Profit__c) at or over GPThreshold, or Application Solutions items that are Renewal, Upgrade, Conversion, discounted over DiscountThreshold, or have DISC-APPS discount-code amounts over DiscountThreshold of the positive Application Solutions line total. Exempt owners (Opportunity.Exempt_From_Proposal_Approval__c) never require approval.</description>
+    <description>Project 790 change request: decides whether a proposal needs manager approval. Read-only - it only returns ApprovalRequired and ApprovalReason. Rules (any one triggers approval): new-hire owner (0-6 months from User.Hire_Date__c), owner in public group Proposal_Approval_High_Offenders, proposal Gross Profit (Quote.Gross_Profit__c) at or over GPThreshold (proposal only, per the functional doc; the opportunity GP check was removed 2026-12-15), or Application Solutions items that are Renewal, Upgrade, Conversion, discounted over DiscountThreshold, or have DISC-APPS discount-code amounts over DiscountThreshold of the positive Application Solutions line total. Exempt owners (Opportunity.Exempt_From_Proposal_Approval__c) never require approval.</description>
     <environments>Default</environments>
     <formulas>
         <name>ApplicationsDiscountPercent</name>
@@ -741,7 +741,7 @@
     <formulas>
         <name>GP_Over_Threshold</name>
         <dataType>Boolean</dataType>
-        <expression>OR(AND(NOT(ISBLANK({!Get_Quote.Gross_Profit__c})), {!Get_Quote.Gross_Profit__c} &gt;= {!GPThreshold}), AND(NOT(ISBLANK({!Get_Opportunity.Gross_Profit__c})), {!Get_Opportunity.Gross_Profit__c} &gt;= {!GPThreshold}))</expression>
+        <expression>AND(NOT(ISBLANK({!Get_Quote.Gross_Profit__c})), {!Get_Quote.Gross_Profit__c} &gt;= {!GPThreshold})</expression>
     </formulas>
     <formulas>
         <name>IsNewHire</name>
