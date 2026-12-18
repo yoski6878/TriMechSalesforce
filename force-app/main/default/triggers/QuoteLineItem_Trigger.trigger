@@ -16,6 +16,11 @@ trigger QuoteLineItem_Trigger on QuoteLineItem (after delete, after insert, afte
             QuoteLineItem_Trigger.hasRunAfterInsert = true;
             //QuoteLineItem_Trigger.afterInsert(trigger.new);
         }
+        // Project 790: adding a line to an Approved proposal sends it back to Draft.
+        // Outside the run-once guard so every 200-record chunk is checked.
+        if(trigger.isAfter){
+            ProposalRevertToDraftOnLineAdd.afterInsert(trigger.new);
+        }
     }
     
     
@@ -25,5 +30,15 @@ trigger QuoteLineItem_Trigger on QuoteLineItem (after delete, after insert, afte
         // CC - uncomment the next line to update opportunity line items
         QuoteLineItem_Trigger.callFutureToUpdateOLIs(trigger.new);
         // QuoteLineItem_Trigger.afterUpdate(trigger.new);
+    }
+
+    // Project 790: editing (Quantity, Sales Price, Discount) or deleting a line on an Approved
+    // proposal approved for High Offender / New Hire / GP $50K+ sends it back to Draft.
+    // Outside the run-once guard so every 200-record chunk is checked.
+    if(trigger.isAfter && trigger.isUpdate){
+        ProposalRevertToDraftOnLineAdd.afterUpdate(trigger.new, trigger.oldMap);
+    }
+    if(trigger.isAfter && trigger.isDelete){
+        ProposalRevertToDraftOnLineAdd.afterDelete(trigger.old);
     }
 }

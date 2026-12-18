@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <assignments>
+        <name>Copy_Approval_Status</name>
+        <label>Copy Approval Status</label>
+        <locationX>176</locationX>
+        <locationY>320</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Primary_Proposal_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Primary_Approval_Status</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Refreshes the primary Quote approval status before Opportunity validation when the primary lookup changes or the Opportunity enters a stage that checks approval.</description>
+    <formulas>
+        <name>Primary_Approval_Status</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Get_Primary_Quote.Id}), NULL, TEXT({!Get_Primary_Quote.Approval_Status__c}))</expression>
+    </formulas>
+    <interviewLabel>Opportunity Refresh Primary Proposal Approval {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity Refresh Primary Proposal Approval</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Primary_Quote</name>
+        <label>Get Primary Quote</label>
+        <locationX>176</locationX>
+        <locationY>200</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Copy_Approval_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Primary_Proposal__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Quote</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>176</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Primary_Quote</targetReference>
+        </connector>
+        <filterFormula>OR(
+    ISCHANGED({!$Record.Primary_Proposal__c}),
+    AND(ISNEW(), NOT(ISBLANK({!$Record.Primary_Proposal__c}))),
+    AND(
+        ISCHANGED({!$Record.StageName}),
+        OR(
+            ISPICKVAL({!$Record.StageName}, "Send To Order Management"),
+            ISPICKVAL({!$Record.StageName}, "Closed Won"),
+            ISPICKVAL({!$Record.StageName}, "Closed Lost")
+        )
+    )
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
