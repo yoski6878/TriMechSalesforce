@@ -636,6 +636,11 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <field>Opportunity.Owner.UserRole.Name</field>
+            <table>Quote</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
             <field>Opportunity.Exempt_From_Proposal_Approval__c</field>
             <table>Quote</table>
         </columns>

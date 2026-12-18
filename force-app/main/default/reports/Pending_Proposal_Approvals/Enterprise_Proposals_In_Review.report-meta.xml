@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Quote$QuoteNumber</field>
+    </columns>
+    <columns>
+        <field>Quote$Name</field>
+    </columns>
+    <columns>
+        <field>Quote$Account__c</field>
+    </columns>
+    <columns>
+        <field>Quote$Opportunity</field>
+    </columns>
+    <columns>
+        <field>Quote$Opportunity.Owner</field>
+    </columns>
+    <columns>
+        <field>Quote$Approval_Reason__c</field>
+    </columns>
+    <columns>
+        <field>Quote$Submitted_For_Approval_Date__c</field>
+    </columns>
+    <columns>
+        <field>CDF1</field>
+    </columns>
+    <columns>
+        <field>Quote$Escalated__c</field>
+    </columns>
+    <columns>
+        <field>Quote$GrandTotal</field>
+    </columns>
+    <customDetailFormulas>
+        <calculatedFormula>ROUND((NOW() - Quote.Submitted_For_Approval_Date__c) * 24, 1)</calculatedFormula>
+        <dataType>Double</dataType>
+        <description>Hours since the proposal was submitted for approval.</description>
+        <developerName>CDF1</developerName>
+        <label>Hours Pending</label>
+        <scale>1</scale>
+    </customDetailFormulas>
+    <currency>USD</currency>
+    <description>Project 790: Enterprise Sales Rep proposals waiting on manager approval. Used on the Enterprise Team dashboard.</description>
+    <filter>
+        <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+        <criteriaItems>
+            <column>Quote$Status</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>In Review</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Quote$Opportunity.IsClosed</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>0</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Quote$Opportunity.Owner.UserRole.Name</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Enterprise Sales Rep</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Quote$Approval_Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>In Process</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Quote$Opportunity.Owner_Manager_Name__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Enterprise Proposals in Review</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Proposals_Custom__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <sortColumn>CDF1</sortColumn>
+    <sortOrder>Desc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>Quote$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2026-10-01</startDate>
+    </timeFrameFilter>
+</Report>

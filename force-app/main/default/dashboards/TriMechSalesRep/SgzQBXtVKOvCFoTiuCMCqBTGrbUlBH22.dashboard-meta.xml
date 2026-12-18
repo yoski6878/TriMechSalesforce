@@ -567,7 +567,7 @@
                 <header>My Client Accounts</header>
                 <report>HardwareReps/My_Client_Accounts_Enc</report>
             </dashboardComponent>
-            <rowIndex>20</rowIndex>
+            <rowIndex>26</rowIndex>
             <rowSpan>12</rowSpan>
         </dashboardGridComponents>
         <dashboardGridComponents>
@@ -630,7 +630,7 @@
                 <header>Accounts with Hardware Assets</header>
                 <report>HardwareReps/Accounts_with_Hardware_Assets_qu7</report>
             </dashboardComponent>
-            <rowIndex>20</rowIndex>
+            <rowIndex>26</rowIndex>
             <rowSpan>12</rowSpan>
         </dashboardGridComponents>
         <dashboardGridComponents>
@@ -711,8 +711,82 @@
                 <header>All Active Assets in My Accounts</header>
                 <report>SalesRep2024/All_Active_Assets_in_My_Accounts_EAr</report>
             </dashboardComponent>
-            <rowIndex>32</rowIndex>
+            <rowIndex>38</rowIndex>
             <rowSpan>12</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>3</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentType>Metric</componentType>
+                <decimalPrecision>-1</decimalPrecision>
+                <displayUnits>Auto</displayUnits>
+                <footer>Waiting on manager approval</footer>
+                <groupingSortProperties/>
+                <header>My Proposals in Review</header>
+                <indicatorHighColor>#0176D3</indicatorHighColor>
+                <indicatorLowColor>#0176D3</indicatorLowColor>
+                <indicatorMiddleColor>#0176D3</indicatorMiddleColor>
+                <report>Pending_Proposal_Approvals/My_Proposals_In_Review</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>20</rowIndex>
+            <rowSpan>6</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>9</colSpan>
+            <columnIndex>3</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <componentType>FlexTable</componentType>
+                <flexComponentProperties>
+                    <decimalPrecision>-1</decimalPrecision>
+                    <flexTableColumn>
+                        <reportColumn>Quote.QuoteNumber</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>false</showTotal>
+                        <type>detail</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn>Quote.Name</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>false</showTotal>
+                        <type>detail</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn>Quote.Account__c.Name</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>false</showTotal>
+                        <type>detail</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn>Quote.GrandTotal</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>false</showTotal>
+                        <type>detail</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn>Quote.LastModifiedDate</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>false</showTotal>
+                        <type>detail</type>
+                    </flexTableColumn>
+                    <flexTableSortInfo>
+                        <sortColumn>Quote.LastModifiedDate</sortColumn>
+                        <sortOrder>2</sortOrder>
+                    </flexTableSortInfo>
+                    <hideChatterPhotos>true</hideChatterPhotos>
+                </flexComponentProperties>
+                <groupingSortProperties/>
+                <header>My Proposals in Review - Details</header>
+                <report>Pending_Proposal_Approvals/My_Proposals_In_Review</report>
+            </dashboardComponent>
+            <rowIndex>20</rowIndex>
+            <rowSpan>6</rowSpan>
         </dashboardGridComponents>
         <numberOfColumns>12</numberOfColumns>
         <rowHeight>36</rowHeight>
